@@ -1,11 +1,11 @@
-# Lyra Super Directory: 954 Curated Builder Tools, Skills & GitHub Radars
+# Lyra Super Directory: 964 Curated Builder Tools, Skills & GitHub Radars
 > **The single-source master directory of every curated tool, framework, database, AI system, engineering playbook, and GitHub repository across the Lyra ecosystem.**
 > Generated from the live site data by `guide/scripts/generate-directory-md.ts`. Do not edit by hand.
 ---
 
 ## 📊 Master Directory Summary
 
-- **Total Curated Assets:** **954 Tools & Skills**
+- **Total Curated Assets:** **964 Tools & Skills**
 - **Total Categories:** **27 Domains**
 - **Engineering Playbooks:** **63**
 - **GitHub Radars:** **48 Upstream Source Repositories**
@@ -17,19 +17,19 @@
 
 1. [AI & LLM](#ai-llm) — **102 tools**
 2. [AI Knowledge](#ai-knowledge) — **6 tools**
-3. [Backend Development](#backend-development) — **115 tools**
+3. [Backend Development](#backend-development) — **117 tools**
 4. [Build Ecosystem](#build-ecosystem) — **30 tools**
 5. [Curated Stacks](#curated-stacks) — **6 tools**
 6. [Data & Analytics](#data-analytics) — **6 tools**
-7. [Developer Tools](#developer-tools) — **48 tools**
+7. [Developer Tools](#developer-tools) — **49 tools**
 8. [DevOps & Cloud](#devops-cloud) — **60 tools**
 9. [Engineering Skills](#engineering-skills) — **63 tools**
-10. [Frontend Development](#frontend-development) — **55 tools**
+10. [Frontend Development](#frontend-development) — **57 tools**
 11. [GitHub Radars](#github-radars) — **48 tools**
 12. [Ideas & Startup Discovery](#ideas-startup-discovery) — **33 tools**
-13. [Learning & Roadmaps](#learning-roadmaps) — **67 tools**
+13. [Learning & Roadmaps](#learning-roadmaps) — **70 tools**
 14. [Maps & Geo](#maps-geo) — **3 tools**
-15. [Media & Creative](#media-creative) — **4 tools**
+15. [Media & Creative](#media-creative) — **5 tools**
 16. [Mobile & Desktop](#mobile-desktop) — **6 tools**
 17. [Newly Added Tools](#newly-added-tools) — **1 tool**
 18. [Open Source & Alternatives](#open-source-alternatives) — **4 tools**
@@ -39,7 +39,7 @@
 22. [Security & OSINT](#security-osint) — **40 tools**
 23. [Startup & Growth](#startup-growth) — **53 tools**
 24. [UI & UX Design](#ui-ux-design) — **120 tools**
-25. [Vibe Coding](#vibe-coding) — **30 tools**
+25. [Vibe Coding](#vibe-coding) — **31 tools**
 26. [Web3 Development](#web3-development) — **2 tools**
 27. [Workflow Automation](#workflow-automation) — **7 tools**
 
@@ -58,14 +58,14 @@
 - **[LangGraph](https://langchain-ai.github.io/langgraph)** `OSS` — Graph-based agent framework for stateful multi-agent apps.
 - **[Magentic-One](https://github.com/microsoft/autogen/tree/main/python/packages/autogen-magentic-one)** `OSS` — Microsoft's high-performance multi-agent system for web tasks.
 - **[OpenAI Agents SDK](https://openai.github.io/openai-agents-python)** `OSS` `AI` — OpenAI's official SDK for building tool-calling agents.
-- **[Pydantic AI](https://ai.pydantic.dev)** `OSS` `AI` — Type-safe agent framework from the Pydantic team.
+- **[Pydantic AI](https://pydantic.dev/docs/ai/overview/)** `OSS` `AI` — Type-safe agent framework from the Pydantic team.
 - **[Semantic Kernel](https://learn.microsoft.com/semantic-kernel)** `OSS` — Microsoft's LLM orchestration framework for .NET and Python.
 
 ### ✦ AI App Platforms
 
 - **[AnythingLLM](https://anythingllm.com)** `OSS` `AI` — All-in-one desktop AI app supporting multiple LLMs.
 - **[Dify](https://dify.ai)** `OSS` — Production-ready platform for building LLM apps with visual workflow.
-- **[Flowise](https://flowiseai.com)** `OSS` — Visual drag-and-drop builder for LangChain pipelines.
+- **[Flowise](https://github.com/FlowiseAI/Flowise)** `OSS` — Visual drag-and-drop builder for LangChain pipelines.
 - **[Langflow](https://www.langflow.org)** `OSS` — Visual multi-agent and RAG builder with drag-and-drop UI.
 - **[Open WebUI](https://openwebui.com)** `OSS` — Self-hosted ChatGPT-like interface for local and API models.
 
@@ -96,7 +96,7 @@
 
 - **[Cerebras](https://inference.cerebras.ai)** `Free` — Free tier with LLaMA 3.3, up to 1M token context.
 - **[Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai)** `Free` `AI` — Free-tier serverless AI inference at the edge.
-- **[GitHub Models](https://github.com/marketplace/models)** `Free` — Free access to GPT-4o, Claude and Llama via GitHub.
+- **[GitHub Models](https://docs.github.com/en/github-models)** `Free` — Free access to GPT-4o, Claude and Llama via GitHub.
 - **[Google AI Studio](https://aistudio.google.com)** `Free` `AI` — Free Gemini and Gemma models with up to 1M token context.
 - **[Groq](https://groq.com)** `Free` — Free tier running LLaMA 3.3 70B at 320 tokens/sec.
 - **[OpenRouter](https://openrouter.ai)** `Free` — Free tier with 20+ models, multi-provider fallback, no credit card.
@@ -108,12 +108,12 @@
 - **[Fooocus](https://github.com/lllyasviel/Fooocus)** `OSS` — Simplified Stable Diffusion UI requiring minimal setup.
 - **[Leonardo AI](https://leonardo.ai)** `Free tier` `AI` — AI image generation platform for creatives.
 - **[MidJourney](https://www.midjourney.com)** `Paid` `AI` — Premium AI art generation with stunning quality.
-- **[RunwayML](https://runwayml.com)** `Free tier` `AI` — AI creative platform for image and video generation.
+- **[RunwayML](https://runway.com/)** `Free tier` `AI` — AI creative platform for image and video generation.
 - **[Stable Diffusion](https://stability.ai)** `OSS` — Open-source foundation model for image generation.
 
 ### ✦ Local AI
 
-- **[GPT4All](https://gpt4all.io)** `Free` — Free, local large language model ecosystem.
+- **[GPT4All](https://www.nomic.ai/gpt4all)** `Free` — Free, local large language model ecosystem.
 - **[Jan](https://jan.ai)** `OSS` — Open-source desktop app running LLMs locally.
 - **[KoboldAI](https://github.com/KoboldAI/KoboldAI-Client)** `OSS` `AI` — Browser-based frontend for local AI-powered text generation.
 - **[llama.cpp](https://github.com/ggerganov/llama.cpp)** `OSS` — Run LLaMA models on CPU/GPU with minimal dependencies.
@@ -130,7 +130,7 @@
 
 - **[AIVA](https://www.aiva.ai)** `Free tier` `AI` — AI composer creating soundtrack music for games and films.
 - **[Soundraw](https://soundraw.io)** `Free` `AI` — AI music generator for royalty-free tracks.
-- **[Suno](https://www.suno.ai)** `Free tier` `AI` — AI music creation platform generating full songs from prompts.
+- **[Suno](https://suno.com/)** `Free tier` `AI` — AI music creation platform generating full songs from prompts.
 - **[Udio](https://www.udio.com)** `Free tier` `AI` — AI music generation with high-quality audio output.
 
 ### ✦ OCR & Vision
@@ -153,7 +153,7 @@
 
 ### ✦ Ranked Developer Tools
 
-- **[Arize Phoenix](https://phoenix.arize.com)** `OSS` `AI` — Open-source LLM tracing and evaluation you can run locally, built on OpenTelemetry.
+- **[Arize Phoenix](https://arize.com/phoenix/)** `OSS` `AI` — Open-source LLM tracing and evaluation you can run locally, built on OpenTelemetry.
 - **[Browser Use](https://github.com/browser-use/browser-use)** `OSS` `AI` — Open-source library that lets LLM agents drive a real browser to complete web tasks.
 - **[Context7](https://context7.com)** `Free` `AI` — MCP server that feeds up-to-date, version-specific library docs to coding agents and cuts hallucinated APIs.
 - **[Crawl4AI](https://github.com/unclecode/crawl4ai)** `OSS` `AI` — Open-source crawler that turns web pages into clean, LLM-ready markdown.
@@ -169,7 +169,7 @@
 - **[Jina Reader](https://jina.ai/reader)** `Free` `AI` — Prefix any URL to get clean markdown for LLM input. No setup required.
 - **[LanceDB](https://lancedb.com)** `OSS` `Database` — Embedded, serverless vector database that runs in-process and on object storage.
 - **[Langfuse](https://langfuse.com)** `OSS` `AI` — Open-source LLM tracing, prompt management and evaluations. Essential before shipping AI to production.
-- **[LiveKit](https://livekit.io)** `OSS` `AI` — Open-source realtime audio, video and voice-agent infrastructure built on WebRTC.
+- **[LiveKit](https://livekit.com/)** `OSS` `AI` — Open-source realtime audio, video and voice-agent infrastructure built on WebRTC.
 - **[Mastra](https://mastra.ai)** `OSS` `AI` — TypeScript-native agent framework with workflows, memory, evals and tool integrations.
 - **[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)** `OSS` `AI` — Microsoft's agent framework for Python and .NET, the successor path for AutoGen users.
 - **[Modal](https://modal.com)** `Paid` `AI` — Serverless GPU and CPU compute that you define entirely in Python code.
@@ -193,7 +193,7 @@
 - **[LTX Studio](https://ltx.studio)** `Free tier` — AI-powered video creation and editing platform.
 - **[Luma AI](https://lumalabs.ai)** `Free tier` `AI` — AI video generation with photorealistic results.
 - **[Pika Labs](https://pika.art)** `Free tier` `AI` — AI video generation with motion and style control.
-- **[Runway Gen-2](https://runwayml.com)** `Free tier` — Text-to-video and image-to-video generation model.
+- **[Runway Gen-2](https://runway.com/)** `Free tier` — Text-to-video and image-to-video generation model.
 - **[Synthesia](https://www.synthesia.io)** `Free tier` `AI` — AI video generation with virtual presenters.
 
 ---
@@ -206,7 +206,7 @@
 
 - **[CLAUDE.md Templates](https://github.com/search?q=CLAUDE.md)** `Free` — CLAUDE.md project context templates for Claude Code.
 - **[Cursor Rules](https://cursor.directory)** `Free` — Community repository of .cursorrules for better code.
-- **[Windsurf Rules](https://github.com/nicholasgasior/windsurf-rules)** `Free` — Rules and configurations for Windsurf IDE.
+- **[Devin Desktop Customizations](https://docs.devin.ai/desktop/devin-local/customizations)** `Free` — Official documentation for configuring the workspace formerly known as Windsurf.
 
 ### ✦ Prompt Collections
 
@@ -218,7 +218,7 @@
 
 ## 3. Backend Development
 
-> **115 tools** in this category
+> **117 tools** in this category
 
 ### ✦ APIs & Gateways
 
@@ -250,7 +250,7 @@
 ### ✦ CMS
 
 - **[Contentful](https://www.contentful.com)** `Free tier` — Enterprise headless CMS platform.
-- **[Directus](https://directus.io)** `OSS` — Open-source data platform wrapping any SQL database.
+- **[Directus](https://directus.com/)** `OSS` — Open-source data platform wrapping any SQL database.
 - **[Ghost](https://ghost.org)** `OSS` — Open-source publishing platform for blogs and newsletters.
 - **[KeystoneJS](https://keystonejs.com)** `OSS` — Node.js headless CMS with GraphQL API.
 - **[Sanity](https://www.sanity.io)** `Free tier` — Flexible real-time content platform with GROQ query language.
@@ -307,7 +307,7 @@
 ### ✦ Payments
 
 - **[Adyen](https://www.adyen.com)** `Paid` — Enterprise global payment platform.
-- **[Braintree](https://www.braintreepayments.com)** `Paid` `AI` — PayPal-owned payment platform with broad coverage.
+- **[Braintree](https://developer.paypal.com/braintree/docs/)** `Paid` `AI` — PayPal-owned payment platform with broad coverage.
 - **[Lemon Squeezy](https://www.lemonsqueezy.com)** `Paid` — All-in-one SaaS billing, licensing and merchant of record.
 - **[Paddle](https://www.paddle.com)** `Paid` — Merchant of record for SaaS subscription management.
 - **[Razorpay](https://razorpay.com)** `Paid` — India's most popular payment gateway.
@@ -321,6 +321,7 @@
 - **[Celery](https://docs.celeryq.dev)** `OSS` — Distributed task queue for Python applications.
 - **[RabbitMQ](https://www.rabbitmq.com)** `OSS` — Open-source message broker with AMQP support.
 - **[Temporal](https://temporal.io)** `OSS` — Durable workflow execution for long-running processes.
+- **[Trigger.dev](https://trigger.dev/docs/introduction)**  — Background jobs and long-running tasks with retries and observability.
 
 ### ✦ Ranked Developer Tools
 
@@ -354,6 +355,7 @@
 ### ✦ Realtime
 
 - **[Ably](https://ably.com)** `Free tier` — Managed realtime messaging with global edge delivery.
+- **[Electric](https://electric.ax/)**  — Sync Postgres data to applications.
 - **[Liveblocks](https://liveblocks.io)** `Free tier` — APIs for collaborative, multiplayer apps.
 - **[Pusher](https://pusher.com)** `Free tier` — Hosted WebSocket API with Channels and Beams.
 - **[Socket.io](https://socket.io)** `OSS` — Bidirectional event-based communication for web.
@@ -480,7 +482,7 @@
 
 ## 7. Developer Tools
 
-> **48 tools** in this category
+> **49 tools** in this category
 
 ### ✦ API Clients
 
@@ -501,7 +503,7 @@
 - **[Blitz.js](https://blitzjs.com)** `OSS` — Full-stack React framework with code scaffolding.
 - **[Next.js Boilerplate](https://github.com/ixartz/Next-js-Boilerplate)** `OSS` — Next.js production-ready template with best practices.
 - **[Open SaaS](https://opensaas.sh)** `Free` — Free, open-source SaaS boilerplate with Wasp.
-- **[RedwoodJS](https://redwoodjs.com)** `OSS` — Full-stack JavaScript framework for startups.
+- **[RedwoodJS](https://github.com/redwoodjs/graphql)** `OSS` — Full-stack JavaScript framework for startups.
 - **[SaaS Pegasus](https://www.saaspegasus.com)** `Paid` — Django SaaS boilerplate with auth and payments.
 - **[T3 Stack](https://create.t3.gg)** `OSS` — Full-stack Next.js + tRPC + Prisma + NextAuth boilerplate.
 
@@ -512,6 +514,10 @@
 - **[JSFiddle](https://jsfiddle.net)** `Free` — Online playground for JavaScript, HTML and CSS.
 - **[StackBlitz](https://stackblitz.com)** `Free tier` — Online IDE for web apps with instant npm packages.
 
+### ✦ Linting & Formatting
+
+- **[Oxlint](https://oxc.rs/docs/guide/usage/linter)**  — JavaScript and TypeScript linter from Oxc.
+
 ### ✦ Ranked Developer Tools
 
 - **[Bundlephobia](https://bundlephobia.com)** `Free` — See the install and bundle cost of any npm package before you add it.
@@ -521,7 +527,7 @@
 - **[Faker](https://fakerjs.dev)** `OSS` — Generate realistic fake data for tests, seeds and demos.
 - **[fzf](https://github.com/junegunn/fzf)** `OSS` — General-purpose fuzzy finder for files, history and anything piped into it.
 - **[GitHub CLI](https://cli.github.com)** `OSS` — Manage PRs, issues, releases and Actions runs from the terminal. Scriptable.
-- **[jq](https://jqlang.github.io/jq/)** `OSS` — Command-line JSON processor for slicing, filtering and transforming data.
+- **[jq](https://jqlang.org/)** `OSS` — Command-line JSON processor for slicing, filtering and transforming data.
 - **[JSONPlaceholder](https://jsonplaceholder.typicode.com)** `Free` — Free fake REST API for prototyping and tutorials.
 - **[just](https://just.systems)** `OSS` — A simple command runner for project tasks. A saner alternative to Makefiles.
 - **[k6](https://k6.io)** `OSS` — Scriptable load and performance testing in JavaScript.
@@ -534,7 +540,7 @@
 - **[Starlight](https://starlight.astro.build)** `OSS` — Fast, accessible documentation sites built on Astro.
 - **[Testcontainers](https://testcontainers.com)** `OSS` — Run real databases and services in throwaway containers for integration tests.
 - **[Testing Library](https://testing-library.com)** `OSS` — Test components the way users interact with them. The standard for React, Vue and Svelte.
-- **[tsx](https://tsx.is)** `OSS` — Run TypeScript files in Node directly with no build step.
+- **[tsx](https://github.com/privatenumber/tsx)** `OSS` — Run TypeScript files in Node directly with no build step.
 - **[Webhook.site](https://webhook.site)** `Freemium` `Free tier` — Instant URL that captures and inspects incoming HTTP requests and webhooks.
 - **[WebPageTest](https://www.webpagetest.org)** `Freemium` `Free tier` — Deep real-browser performance testing with waterfalls and filmstrips.
 
@@ -584,7 +590,7 @@
 - **[Hetzner](https://www.hetzner.com)** `Paid` — Budget-friendly European VPS and dedicated servers.
 - **[Microsoft Azure](https://azure.microsoft.com)** `Free tier` — Microsoft's enterprise cloud platform.
 - **[Netlify](https://www.netlify.com)** `Free tier` — Jamstack deployment platform with edge functions.
-- **[Railway](https://railway.app)** `Free tier` `AI` — Zero-config infra and deployment platform.
+- **[Railway](https://railway.com/)** `Free tier` `AI` — Zero-config infra and deployment platform.
 - **[Render](https://render.com)** `Free tier` — Simple cloud hosting with automatic deploys from git.
 - **[Vercel](https://vercel.com)** `Free tier` — Zero-config frontend and serverless function hosting.
 
@@ -599,7 +605,7 @@
 - **[Better Stack](https://betterstack.com)** `Free tier` — Modern logging and uptime monitoring platform.
 - **[Datadog](https://www.datadoghq.com)** `Free tier` `AI` — Full-stack observability platform with AI analytics.
 - **[Grafana](https://grafana.com)** `OSS` — Open-source dashboarding and metrics visualization.
-- **[Highlight.io](https://www.highlight.io)** `OSS` — Open-source full-stack monitoring with session replay.
+- **[Highlight.io (legacy)](https://github.com/highlight/highlight)** `OSS` — Open-source source repository for Highlight.io, whose hosted product migrated to LaunchDarkly Observability.
 - **[New Relic](https://newrelic.com)** `Free tier` — Observability platform for full-stack engineers.
 - **[PostHog](https://posthog.com)** `OSS` — Open-source product analytics and session replay.
 - **[Prometheus](https://prometheus.io)** `OSS` — Open-source systems monitoring and alerting toolkit.
@@ -649,93 +655,93 @@
 
 ### ✦ Backend & APIs
 
-- **[API Design & Contract Audit Mastery](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Backend` — Audit, design, and standardize HTTP/REST, GraphQL, and RPC APIs. Enforce idempotent requests, cursor-based pagination, RFC 7807 error envelopes, rate limiting headers, backward-compatible versioning, and zero-breaking-change contracts. Use ...
-- **[Database Schema & Performance Architecture](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Backend` — Architect, optimize, and migrate relational and document database schemas with a focus on PostgreSQL, SQLite, and MySQL. Audit indexing strategies, write zero-downtime migrations, prevent N+1 query disasters, implement Row-Level Security (R...
-- **[Distributed Caching Architecture & Invalidation Guard](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Backend` — Architect distributed caching strategies, Redis key topologies, TTL policies, cache invalidation patterns, and thundering herd mitigations. Use whenever a user asks to "add Redis caching", "design a cache invalidation strategy", "prevent ca...
-- **[Distributed Queue & Asynchronous Job Architecture](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Backend` — Architect asynchronous background job workers, message queues, dead-letter queues (DLQs), exponential backoff retries, and idempotent event processing. Use whenever a user asks to "design a background job queue", "handle async webhook proce...
-- **[SQL Query Performance & Indexing Optimizer](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Backend` — Profile, optimize, and index SQL queries for PostgreSQL and relational databases. Use whenever a user asks to "optimize slow SQL", "analyze EXPLAIN output", "fix N+1 query performance", "design indexes for fast queries", or "reduce database...
-- **[Zero-Downtime Database Migration Safety Guard](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Backend` — Plan, audit, and execute zero-downtime database schema migrations for PostgreSQL and MySQL. Use whenever a user asks to "run database migrations", "add a column safely in production", "avoid locking tables during migration", "execute zero-d...
+- **[API Design & Contract Audit Mastery](https://thelyraapp.netlify.app/tool/skill-api-design-audit)** `Skill` `Backend` — Audit, design, and standardize HTTP/REST, GraphQL, and RPC APIs. Enforce idempotent requests, cursor-based pagination, RFC 7807 error envelopes, rate limiting headers, backward-compatible versioning, and zero-breaking-change contracts. Use
+- **[Database Schema & Performance Architecture](https://thelyraapp.netlify.app/tool/skill-schema-and-db-architect)** `Skill` `Backend` — Architect, optimize, and migrate relational and document database schemas with a focus on PostgreSQL, SQLite, and MySQL. Audit indexing strategies, write zero-downtime migrations, prevent N+1 query disasters, implement Row-Level Security (R
+- **[Distributed Caching Architecture & Invalidation Guard](https://thelyraapp.netlify.app/tool/skill-caching-and-invalidation)** `Skill` `Backend` — Architect distributed caching strategies, Redis key topologies, TTL policies, cache invalidation patterns, and thundering herd mitigations.
+- **[Distributed Queue & Asynchronous Job Architecture](https://thelyraapp.netlify.app/tool/skill-distributed-queue-and-jobs)** `Skill` `Backend` — Architect asynchronous background job workers, message queues, dead-letter queues (DLQs), exponential backoff retries, and idempotent event processing.
+- **[SQL Query Performance & Indexing Optimizer](https://thelyraapp.netlify.app/tool/skill-query-performance-optimizer)** `Skill` `Backend` — Profile, optimize, and index SQL queries for PostgreSQL and relational databases.
+- **[Zero-Downtime Database Migration Safety Guard](https://thelyraapp.netlify.app/tool/skill-migration-safety-guard)** `Skill` `Backend` — Plan, audit, and execute zero-downtime database schema migrations for PostgreSQL and MySQL.
 
 ### ✦ Developer Experience & Workflow
 
-- **[Advanced Git Worktrees & Branching Discipline](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Master advanced Git workflows: git worktrees, atomic commits, interactive rebasing, clean branching discipline, merge conflict resolution, and trunk-based development. Use whenever a user asks to "use git worktrees", "rebase a branch cleanl...
-- **[Architecture Decision Record (ADR) Engineering Standard](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Draft, audit, and maintain Architecture Decision Records (ADRs) inspired by Michael Nygard. Use whenever a user asks to "write an ADR", "document an architectural decision", "record trade-offs for a system change", "justify choosing a techn...
-- **[Developer Onboarding & Local Environment Architect](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Architect zero-friction developer onboarding experiences, repository setup guides, seed scripts, local development parity, and operational runbooks. Use whenever a user asks to "improve developer onboarding", "write a setup guide for new hi...
-- **[Open-Source & Enterprise README Architecture](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Draft, structure, and polish world-class GitHub open-source and commercial repository READMEs. Create high-converting hero sections, animated demo placements, clean quickstarts, architecture diagrams, benchmark comparison tables, badges, an...
-- **[Principal Product Requirements Document (PRD) Writer](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Author comprehensive, crisp, and high-impact Product Requirements Documents (PRDs). Use whenever a user asks to "write a PRD", "draft product requirements", "write user stories and acceptance criteria", "define non-functional requirements (...
+- **[Advanced Git Worktrees & Branching Discipline](https://thelyraapp.netlify.app/tool/skill-git-worktree-and-branch-discipline)** `Skill` — Master advanced Git workflows: git worktrees, atomic commits, interactive rebasing, clean branching discipline, merge conflict resolution, and trunk-based development.
+- **[Architecture Decision Record (ADR) Engineering Standard](https://thelyraapp.netlify.app/tool/skill-adr-architecture-decision-record)** `Skill` — Draft, audit, and maintain Architecture Decision Records (ADRs) inspired by Michael Nygard.
+- **[Developer Onboarding & Local Environment Architect](https://thelyraapp.netlify.app/tool/skill-developer-onboarding-architect)** `Skill` — Architect zero-friction developer onboarding experiences, repository setup guides, seed scripts, local development parity, and operational runbooks.
+- **[Open-Source & Enterprise README Architecture](https://thelyraapp.netlify.app/tool/skill-readme-architect)** `Skill` — Draft, structure, and polish world-class GitHub open-source and commercial repository READMEs. Create high-converting hero sections, animated demo placements, clean quickstarts, architecture diagrams, benchmark comparison tables, badges, an
+- **[Principal Product Requirements Document (PRD) Writer](https://thelyraapp.netlify.app/tool/skill-prd-product-requirements-writer)** `Skill` — Author comprehensive, crisp, and high-impact Product Requirements Documents (PRDs).
 
 ### ✦ Engineering Playbooks
 
-- **[Academic Literature Review & Scientific Synthesis](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Synthesize scientific literature, write rigorous research summaries, structure related-work sections, and evaluate academic papers for methodological soundness. Use whenever a user asks to "conduct a literature review", "summarize research ...
-- **[Competitive Teardown & Product Vulnerability Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Conduct comprehensive competitive teardowns, pricing analysis, feature parity matrices, and vulnerability exploitation for software products and startups. Use whenever a user asks to "analyze competitors", "conduct a competitive teardown", ...
-- **[Computational Reproducibility & Determinism Auditor](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Audit, enforce, and verify scientific and computational reproducibility in code, experiments, simulations, and data pipelines. Use whenever a user asks to "make code reproducible", "lock random seeds", "audit computational reproducibility",...
-- **[Conversion-Driven B2B & Developer Copywriter](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Write and audit high-converting landing page copy, value propositions, feature descriptions, and call-to-actions (CTAs) for SaaS, developer tools, and tech products. Use whenever a user asks to "write landing page copy", "improve website co...
-- **[Data Leakage & Train/Test Split Integrity Auditor](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Audit machine learning datasets and training pipelines for target leakage, temporal data contamination, lookahead bias, and improper train/test/validation splits. Use whenever a user asks to "audit for data leakage", "check ML train test sp...
-- **[Dataset Provenance, Hygiene & Drift Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Audit dataset provenance, data hygiene, duplicate record contamination, demographic bias, distribution drift, and missingness mechanisms. Use whenever a user asks to "audit dataset quality", "clean dirty training data", "detect data drift",...
-- **[Executive & C-Suite Technical Communication](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Draft, audit, and structure executive updates, C-suite memos, incident escalations, board summaries, and asynchronous decision docs. Use whenever a user asks to "write an update for leadership", "draft an executive summary", "escalate an ou...
-- **[High-Converting SaaS & DevTool Landing Page Architecture](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Architect, review, and write high-converting landing pages for developer tools, SaaS, and tech products. Optimize above-the-fold value propositions, CTA hierarchy, social proof placement, interactive feature previews, and pricing tiers. Use...
-- **[High-Inbound Tech LinkedIn Profile Optimizer](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Optimize LinkedIn profiles for senior software engineers, tech leads, architects, and product managers. Use whenever a user asks to "optimize my LinkedIn", "improve my LinkedIn headline", "write my LinkedIn About section", "get more inbound...
-- **[High-Signal Project Idea Generator & Validator](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Generate, evaluate, stress-test, and scope high-signal software project ideas, dev tools, micro-SaaS concepts, and open-source packages. Use whenever a user asks "what should I build?", "give me project ideas", "validate this startup idea",...
-- **[High-Signal Tech Cover Letter Writer](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Draft and audit high-converting, personalized cover letters for engineering, product, and tech leadership positions. Use whenever asked to "write a cover letter", "tailor my letter to this job description", "make my application stand out", ...
-- **[Humanize Text Skill](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Use whenever the user asks to "humanize", "make this sound more human", "rewrite to avoid AI detection", "make this less AI-sounding", "add a human voice", or "write like a person". Also use when the user pastes text and asks why it reads a...
-- **[LLM Cost, Latency & Token Budget Optimizer](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Optimize token budgets, latency (TTFT), API expenditure, prompt caching, and multi-tier model routing (Tier 1 vs Tier 2 models). Use whenever a user asks to "reduce OpenAI/Anthropic API costs", "improve LLM response speed", "enable prompt c...
-- **[LLM Evaluation Harness & Benchmark Builder](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Build systematic evaluation harnesses, golden test datasets, and LLM-as-a-judge scoring pipelines. Use whenever a user asks to "build an LLM evaluation harness", "evaluate prompt quality", "measure model accuracy on a benchmark", "set up LL...
-- **[ML Model Evaluation, Calibration & Threshold Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Audit machine learning model evaluation metrics, probability calibration, ROC-AUC vs PR-AUC selection, threshold tuning, and cost-matrix optimization. Use whenever a user asks to "evaluate ML model performance", "fix imbalanced dataset metr...
-- **[Model Context Protocol (MCP) Server & Tool Architect](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Design, implement, and secure Model Context Protocol (MCP) servers and tools for Claude, Antigravity, Cursor, and agentic runtimes. Use whenever a user asks to "build an MCP server", "create MCP tools", "connect external APIs via MCP", "aud...
-- **[Principal Engineering Project Helper & Unblocker](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — The Principal Engineer Copilot and Project Navigator. Unblock stuck codebases, diagnose architectural bottlenecks, guide 0-to-1 project setup, prioritize technical debt, select battle-tested tech stacks, and produce clear execution roadmaps...
-- **[Production Prompt Engineering & Structured Output Mastery](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Architect production-grade LLM prompts, structured outputs, few-shot conditioning, chain-of-thought scaffolds, and negative constraints. Use whenever a user asks to "write a system prompt", "improve prompt adherence", "get reliable JSON out...
-- **[Production RAG Pipeline & Hybrid Search Architecture](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Architect production-grade Retrieval-Augmented Generation (RAG) pipelines, hybrid search, semantic chunking, cross-encoder reranking, and vector database retrieval. Use whenever a user asks to "build a RAG system", "improve vector search re...
-- **[Production RAG Pipeline Engineering](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Architect, build, and optimize production Retrieval-Augmented Generation (RAG) pipelines. Implement semantic chunking, hybrid search (BM25 + Dense Vector), Cross-Encoder reranking, metadata filtering, context compression, and verifiable cit...
-- **[Rambler-To-Spec: Chaos-to-Engineering Blueprint](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Transform messy brain dumps, rambling voice-note transcripts, unfiltered developer rants, and chaotic Slack/Discord threads into clear, structured, and actionable Technical PRDs, Engineering Specs, Architecture Blueprints, and Execution Bac...
-- **[Ruthless MVP Scope Optimizer & Shipping Speed Engine](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Ruthlessly prune software feature scope to build and ship high-impact Minimum Viable Products (MVPs) within 1 to 2 weeks. Use whenever a user asks to "scope an MVP", "reduce project scope", "decide what to build first", "cut features for a ...
-- **[Silicon Valley & Top 1% Tech Resume Builder](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Draft, audit, and rewrite software engineering, product, and tech leadership resumes. Use whenever a user wants to "write my resume", "improve my CV", "optimize for ATS", "quantify my achievements", "review my resume bullets", or target top...
-- **[Technical Roadmap & Architectural Milestone Builder](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` — Build sequenced technical roadmaps, milestone graphs, architectural runway plans, and dependency maps for engineering teams and complex projects. Use whenever a user asks to "build a technical roadmap", "plan engineering milestones", "map t...
+- **[Academic Literature Review & Scientific Synthesis](https://thelyraapp.netlify.app/tool/skill-academic-literature-review)** `Skill` — Synthesize scientific literature, write rigorous research summaries, structure related-work sections, and evaluate academic papers for methodological soundness.
+- **[Competitive Teardown & Product Vulnerability Audit](https://thelyraapp.netlify.app/tool/skill-competitor-teardown)** `Skill` — Conduct comprehensive competitive teardowns, pricing analysis, feature parity matrices, and vulnerability exploitation for software products and startups.
+- **[Computational Reproducibility & Determinism Auditor](https://thelyraapp.netlify.app/tool/skill-reproducibility-auditor)** `Skill` — Audit, enforce, and verify scientific and computational reproducibility in code, experiments, simulations, and data pipelines.
+- **[Conversion-Driven B2B & Developer Copywriter](https://thelyraapp.netlify.app/tool/skill-conversion-copywriter)** `Skill` — Write and audit high-converting landing page copy, value propositions, feature descriptions, and call-to-actions (CTAs) for SaaS, developer tools, and tech products.
+- **[Data Leakage & Train/Test Split Integrity Auditor](https://thelyraapp.netlify.app/tool/skill-data-leakage-and-split-auditor)** `Skill` — Audit machine learning datasets and training pipelines for target leakage, temporal data contamination, lookahead bias, and improper train/test/validation splits.
+- **[Dataset Provenance, Hygiene & Drift Audit](https://thelyraapp.netlify.app/tool/skill-dataset-provenance-and-hygiene)** `Skill` — Audit dataset provenance, data hygiene, duplicate record contamination, demographic bias, distribution drift, and missingness mechanisms.
+- **[Executive & C-Suite Technical Communication](https://thelyraapp.netlify.app/tool/skill-executive-communication)** `Skill` — Draft, audit, and structure executive updates, C-suite memos, incident escalations, board summaries, and asynchronous decision docs.
+- **[High-Converting SaaS & DevTool Landing Page Architecture](https://thelyraapp.netlify.app/tool/skill-landing-page-conversion)** `Skill` — Architect, review, and write high-converting landing pages for developer tools, SaaS, and tech products. Optimize above-the-fold value propositions, CTA hierarchy, social proof placement, interactive feature previews, and pricing tiers. Use
+- **[High-Inbound Tech LinkedIn Profile Optimizer](https://thelyraapp.netlify.app/tool/skill-linkedin-profile-optimizer)** `Skill` — Optimize LinkedIn profiles for senior software engineers, tech leads, architects, and product managers.
+- **[High-Signal Project Idea Generator & Validator](https://thelyraapp.netlify.app/tool/skill-project-idea-generator)** `Skill` — Generate, evaluate, stress-test, and scope high-signal software project ideas, dev tools, micro-SaaS concepts, and open-source packages.
+- **[High-Signal Tech Cover Letter Writer](https://thelyraapp.netlify.app/tool/skill-cover-letter-writer)** `Skill` — Draft and audit high-converting, personalized cover letters for engineering, product, and tech leadership positions.
+- **[Humanize Text Skill](https://thelyraapp.netlify.app/tool/skill-humanizer)** `Skill` — Revise stiff or repetitive draft text while preserving the writer’s meaning and tone.
+- **[LLM Cost, Latency & Token Budget Optimizer](https://thelyraapp.netlify.app/tool/skill-llm-cost-and-latency-optimizer)** `Skill` — Optimize token budgets, latency (TTFT), API expenditure, prompt caching, and multi-tier model routing (Tier 1 vs Tier 2 models).
+- **[LLM Evaluation Harness & Benchmark Builder](https://thelyraapp.netlify.app/tool/skill-eval-harness-builder)** `Skill` — Build systematic evaluation harnesses, golden test datasets, and LLM-as-a-judge scoring pipelines.
+- **[ML Model Evaluation, Calibration & Threshold Audit](https://thelyraapp.netlify.app/tool/skill-ml-model-evaluation-audit)** `Skill` — Audit machine learning model evaluation metrics, probability calibration, ROC-AUC vs PR-AUC selection, threshold tuning, and cost-matrix optimization.
+- **[Model Context Protocol (MCP) Server & Tool Architect](https://thelyraapp.netlify.app/tool/skill-mcp-server-builder)** `Skill` — Design, implement, and secure Model Context Protocol (MCP) servers and tools for Claude, Antigravity, Cursor, and agentic runtimes.
+- **[Principal Engineering Project Helper & Unblocker](https://thelyraapp.netlify.app/tool/skill-project-helper)** `Skill` — The Principal Engineer Copilot and Project Navigator. Unblock stuck codebases, diagnose architectural bottlenecks, guide 0-to-1 project setup, prioritize technical debt, select battle-tested tech stacks, and produce clear execution roadmaps
+- **[Production Prompt Engineering & Structured Output Mastery](https://thelyraapp.netlify.app/tool/skill-prompt-engineering-mastery)** `Skill` — Architect production-grade LLM prompts, structured outputs, few-shot conditioning, chain-of-thought scaffolds, and negative constraints.
+- **[Production RAG Pipeline & Hybrid Search Architecture](https://thelyraapp.netlify.app/tool/skill-rag-pipeline-architect)** `Skill` — Architect production-grade Retrieval-Augmented Generation (RAG) pipelines, hybrid search, semantic chunking, cross-encoder reranking, and vector database retrieval.
+- **[Production RAG Pipeline Engineering](https://thelyraapp.netlify.app/tool/skill-rag-pipeline)** `Skill` — Architect, build, and optimize production Retrieval-Augmented Generation (RAG) pipelines. Implement semantic chunking, hybrid search (BM25 + Dense Vector), Cross-Encoder reranking, metadata filtering, context compression, and verifiable cit
+- **[Rambler-To-Spec: Chaos-to-Engineering Blueprint](https://thelyraapp.netlify.app/tool/skill-rambler-to-spec)** `Skill` — Transform messy brain dumps, rambling voice-note transcripts, unfiltered developer rants, and chaotic Slack/Discord threads into clear, structured, and actionable Technical PRDs, Engineering Specs, Architecture Blueprints, and Execution Bac
+- **[Ruthless MVP Scope Optimizer & Shipping Speed Engine](https://thelyraapp.netlify.app/tool/skill-mvp-scope-optimizer)** `Skill` — Ruthlessly prune software feature scope to build and ship high-impact Minimum Viable Products (MVPs) within 1 to 2 weeks.
+- **[Silicon Valley & Top 1% Tech Resume Builder](https://thelyraapp.netlify.app/tool/skill-resume-builder)** `Skill` — Draft, audit, and rewrite software engineering, product, and tech leadership resumes.
+- **[Technical Roadmap & Architectural Milestone Builder](https://thelyraapp.netlify.app/tool/skill-technical-roadmap-builder)** `Skill` — Build sequenced technical roadmaps, milestone graphs, architectural runway plans, and dependency maps for engineering teams and complex projects.
 
 ### ✦ Frontend & UI/UX
 
-- **[Form Audit & Refactoring Mastery](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Frontend` — Audit, optimize, and refactor web forms for top-tier conversion, accessibility, and user experience. Use whenever reviewing forms, checkout flows, authentication inputs, signup pages, multi-step wizards, or when addressing issues with valid...
-- **[High-Signal Dashboard & Data Visualization UX](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Frontend` — Design and audit data visualization dashboards, analytics UI, metric cards, temporal filters, chart ergonomics, and dense data tables. Use whenever a user asks to "build an analytics dashboard", "improve data visualization", "audit metric c...
-- **[Impeccable Visual Design Critique & Interface Polish](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Frontend` — Conduct rigorous visual design critiques, interface audits, anti-pattern detection, and typographic refinement inspired by pbakaus/impeccable. Use whenever a user asks to "critique my UI", "make this look more premium", "audit visual design...
-- **[Modern Design System & Token Architecture](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Frontend` — Architect and implement modern, high-craft design systems, CSS token architectures, typography scales, dark-mode palettes, and fluid responsive layouts. Use whenever a user wants to "build a design system", "create CSS variables", "improve ...
-- **[Responsive Layout & Modern CSS Architecture](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Frontend` — Architect fluid, container-query-driven, and responsive layouts across mobile, tablet, desktop, and ultra-wide screens. Use whenever a user asks to "fix responsive design", "make this mobile-friendly", "architect a fluid layout", "add conta...
-- **[Web Accessibility (WCAG 2.2 AA) Audit & Remediation](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Frontend` — Audit, test, and remediate web applications for digital accessibility (WCAG 2.2 AA). Detect keyboard navigation traps, focus order flaws, screen-reader bottlenecks, color contrast failures, and incorrect ARIA attributes. Use whenever auditi...
-- **[Web Accessibility & WCAG 2.2 Level AA Engineering Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Frontend` — Audit, test, and remediate web applications for WCAG 2.2 Level AA compliance, screen reader accessibility, keyboard navigability, and semantic HTML structure. Use whenever a user asks to "audit accessibility", "check WCAG compliance", "fix ...
+- **[Form Audit & Refactoring Mastery](https://thelyraapp.netlify.app/tool/skill-form-audit)** `Skill` `Frontend` — Audit, optimize, and refactor web forms for top-tier conversion, accessibility, and user experience.
+- **[High-Signal Dashboard & Data Visualization UX](https://thelyraapp.netlify.app/tool/skill-dashboard-data-viz)** `Skill` `Frontend` — Design and audit data visualization dashboards, analytics UI, metric cards, temporal filters, chart ergonomics, and dense data tables.
+- **[Impeccable Visual Design Critique & Interface Polish](https://thelyraapp.netlify.app/tool/skill-impeccable-design-critique)** `Skill` `Frontend` — Conduct rigorous visual design critiques, interface audits, anti-pattern detection, and typographic refinement inspired by pbakaus/impeccable.
+- **[Modern Design System & Token Architecture](https://thelyraapp.netlify.app/tool/skill-design-system-tokens)** `Skill` `Frontend` — Architect and implement modern, high-craft design systems, CSS token architectures, typography scales, dark-mode palettes, and fluid responsive layouts.
+- **[Responsive Layout & Modern CSS Architecture](https://thelyraapp.netlify.app/tool/skill-responsive-layout-architect)** `Skill` `Frontend` — Architect fluid, container-query-driven, and responsive layouts across mobile, tablet, desktop, and ultra-wide screens.
+- **[Web Accessibility (WCAG 2.2 AA) Audit & Remediation](https://thelyraapp.netlify.app/tool/skill-a11y-audit)** `Skill` `Frontend` — Audit, test, and remediate web applications for digital accessibility (WCAG 2.2 AA). Detect keyboard navigation traps, focus order flaws, screen-reader bottlenecks, color contrast failures, and incorrect ARIA attributes.
+- **[Web Accessibility & WCAG 2.2 Level AA Engineering Audit](https://thelyraapp.netlify.app/tool/skill-a11y-wcag-audit)** `Skill` `Frontend` — Audit, test, and remediate web applications for WCAG 2.2 Level AA compliance, screen reader accessibility, keyboard navigability, and semantic HTML structure.
 
 ### ✦ Security & Hardening
 
-- **[Dockerfile & Container Runtime Hardening Guard](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Security` — Harden Dockerfiles, container runtimes, Kubernetes pod specifications, and base images. Use whenever a user asks to "harden a Dockerfile", "audit container security", "run rootless containers", "reduce Docker image size", or "prevent contai...
-- **[High-Performance & Hardened Dockerfile Optimization](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Security` — Audit, optimize, and secure Dockerfiles and container build pipelines. Implement multi-stage builds, layer caching order, non-root user enforcement, minimal distroless base images, and sub-50MB production container footprints. Use whenever ...
-- **[LLM Application Security & Prompt Injection Defense](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Security` — Audit, harden, and defend AI and Large Language Model (LLM) applications against direct and indirect prompt injection, data exfiltration, tool abuse, jailbreaks, and unintended agent actions. Use whenever reviewing LLM agent loops, RAG pipe...
-- **[OWASP Top 10 Web Application Security Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Security` — Conduct comprehensive web application security reviews and vulnerability triage aligned with OWASP Top 10 standards. Use whenever a user asks to "audit security vulnerabilities", "check for SQL injection", "audit broken access control (IDOR...
-- **[Secrets Management & Repository Sanitizer](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Security` — Detect, scrub, and manage production secrets, API tokens, environment variables, and encryption keys. Use whenever a user asks to "audit repository for secrets", "prevent API keys from being committed", "sanitize environment files", "rotate...
-- **[Software Supply Chain & Dependency Security Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Security` — Audit dependencies, package manifests (package.json, requirements.txt, Cargo.lock, go.mod), detect typosquatting, analyze CVEs, and enforce reproducible, secure supply chain practices. Use whenever a user asks to "audit dependencies for vul...
-- **[Threat Modeling & Application Security Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Security` — Conduct threat modeling, application security audits, and vulnerability triage. Identify OWASP Top 10 vulnerabilities (IDOR, SSRF, SQLi, XSS, CSRF, auth bypass, broken access control), enforce STRIDE analysis, and inspect code for secret le...
+- **[Dockerfile & Container Runtime Hardening Guard](https://thelyraapp.netlify.app/tool/skill-container-and-dockerfile-hardening)** `Skill` `Security` — Harden Dockerfiles, container runtimes, Kubernetes pod specifications, and base images.
+- **[High-Performance & Hardened Dockerfile Optimization](https://thelyraapp.netlify.app/tool/skill-dockerfile-optimizer)** `Skill` `Security` — Audit, optimize, and secure Dockerfiles and container build pipelines. Implement multi-stage builds, layer caching order, non-root user enforcement, minimal distroless base images, and sub-50MB production container footprints.
+- **[LLM Application Security & Prompt Injection Defense](https://thelyraapp.netlify.app/tool/skill-llm-app-security)** `Skill` `Security` — Audit, harden, and defend AI and Large Language Model (LLM) applications against direct and indirect prompt injection, data exfiltration, tool abuse, jailbreaks, and unintended agent actions.
+- **[OWASP Top 10 Web Application Security Audit](https://thelyraapp.netlify.app/tool/skill-owasp-top10-security-audit)** `Skill` `Security` — Conduct comprehensive web application security reviews and vulnerability triage aligned with OWASP Top 10 standards.
+- **[Secrets Management & Repository Sanitizer](https://thelyraapp.netlify.app/tool/skill-secrets-and-env-sanitizer)** `Skill` `Security` — Detect, scrub, and manage production secrets, API tokens, environment variables, and encryption keys.
+- **[Software Supply Chain & Dependency Security Audit](https://thelyraapp.netlify.app/tool/skill-supply-chain-security-audit)** `Skill` `Security` — Audit dependencies, package manifests (package.json, requirements.txt, Cargo.lock, go.mod), detect typosquatting, analyze CVEs, and enforce reproducible, secure supply chain practices.
+- **[Threat Modeling & Application Security Audit](https://thelyraapp.netlify.app/tool/skill-threat-modeling-audit)** `Skill` `Security` — Conduct threat modeling, application security audits, and vulnerability triage. Identify OWASP Top 10 vulnerabilities (IDOR, SSRF, SQLi, XSS, CSRF, auth bypass, broken access control), enforce STRIDE analysis, and inspect code for secret le
 
 ### ✦ Testing & TDD
 
-- **[Adversarial Senior Code Review & Risk Auditor](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Conduct deep, adversarial, and uncompromising code reviews before merging pull requests. Use whenever a user asks to "review this PR", "review code like a staff engineer", "find hidden bugs in this diff", "check for edge cases and regressio...
-- **[Bulletproof E2E Testing with Playwright](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Write, debug, and optimize robust, non-flaky End-to-End (E2E) tests using Playwright. Enforce resilient locator strategies, custom fixture architecture, network mocking, authentication state re-use, and CI test parallelization. Use whenever...
-- **[Flaky Test Doctor & Non-Determinism Eradicator](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Diagnose, isolate, and eradicate intermittent, non-deterministic, and flaky tests in CI/CD suites. Use whenever a user asks to "fix flaky tests", "debug intermittent test failures", "eliminate race conditions in tests", "fix tests that only...
-- **[Pre-Completion Verification & Evidence Protocol](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Mandatory verification pre-flight protocol before declaring any task complete. Inspired by GOD.md Prime Directive and obra/superpowers. Use whenever about to claim a task is "done", "fixed", "implemented", or "ready to ship".
-- **[Resilient E2E Playwright Architecture & Testing](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Architect resilient, deterministic End-to-End (E2E) browser test suites using Playwright. Use whenever a user asks to "write Playwright tests", "fix flaky E2E tests", "build a Page Object Model (POM)", "automate browser testing", or "test c...
-- **[Staff+ Engineering Code Review & PR Audit](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Conduct Staff+ tier code reviews, PR audits, and architectural soundness inspections. Uncover subtle race conditions, silent regressions, unhandled edge cases, resource leaks, abstraction leaks, and anti-patterns before merging into product...
-- **[Systematic Root-Cause Debugging Protocol](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Systematic root-cause debugging for mysterious bugs, flakiness, test failures, and regressions. Inspired by obra/superpowers. Use whenever encountering an unexpected error, broken test, production incident, or regression before proposing or...
-- **[Test-Driven Development (TDD) Engine](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `Testing` — Test-Driven Development (TDD) workflow: Red, Green, Refactor with strict test-first discipline. Inspired by obra/superpowers and Kent Beck. Use whenever implementing any new feature, bugfix, or behavioral modification.
+- **[Adversarial Senior Code Review & Risk Auditor](https://thelyraapp.netlify.app/tool/skill-code-review-adversary)** `Skill` `Testing` — Conduct deep, adversarial, and uncompromising code reviews before merging pull requests.
+- **[Bulletproof E2E Testing with Playwright](https://thelyraapp.netlify.app/tool/skill-e2e-playwright)** `Skill` `Testing` — Write, debug, and optimize robust, non-flaky End-to-End (E2E) tests using Playwright. Enforce resilient locator strategies, custom fixture architecture, network mocking, authentication state re-use, and CI test parallelization.
+- **[Flaky Test Doctor & Non-Determinism Eradicator](https://thelyraapp.netlify.app/tool/skill-flaky-test-doctor)** `Skill` `Testing` — Diagnose, isolate, and eradicate intermittent, non-deterministic, and flaky tests in CI/CD suites.
+- **[Pre-Completion Verification & Evidence Protocol](https://thelyraapp.netlify.app/tool/skill-verification-before-completion)** `Skill` `Testing` — Mandatory verification pre-flight protocol before declaring any task complete. Inspired by GOD.md Prime Directive and obra/superpowers.
+- **[Resilient E2E Playwright Architecture & Testing](https://thelyraapp.netlify.app/tool/skill-e2e-playwright-architect)** `Skill` `Testing` — Architect resilient, deterministic End-to-End (E2E) browser test suites using Playwright.
+- **[Staff+ Engineering Code Review & PR Audit](https://thelyraapp.netlify.app/tool/skill-code-review-audit)** `Skill` `Testing` — Conduct Staff+ tier code reviews, PR audits, and architectural soundness inspections. Uncover subtle race conditions, silent regressions, unhandled edge cases, resource leaks, abstraction leaks, and anti-patterns before merging into product
+- **[Systematic Root-Cause Debugging Protocol](https://thelyraapp.netlify.app/tool/skill-systematic-debugging)** `Skill` `Testing` — Systematic root-cause debugging for mysterious bugs, flakiness, test failures, and regressions. Inspired by obra/superpowers.
+- **[Test-Driven Development (TDD) Engine](https://thelyraapp.netlify.app/tool/skill-test-driven-development)** `Skill` `Testing` — Test-Driven Development (TDD) workflow: Red, Green, Refactor with strict test-first discipline. Inspired by obra/superpowers and Kent Beck.
 
 ### ✦ Token & Context Optimization
 
-- **[Agent Loop Patterns](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `CLI` — Loaded during Steps 6–7 of the token-optimization workflow: model
-- **[Context Management](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `CLI` — Loaded during Steps 3–5 of the token-optimization workflow: slimming
-- **[Measurement and Budgets](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `CLI` — Loaded during Step 1 of the token-optimization workflow.
-- **[Output and Verification](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `CLI` — Loaded during Steps 8–9 of the token-optimization workflow: trimming generated output and verifying that the optimization actually moved the dominant bucket. The SKILL.md body has the headline bullets; this file expands the templates, cookb
-- **[Prompt Caching](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `CLI` — Loaded during Step 2 of the token-optimization workflow. Provider-specific
-- **[Token Optimization](https://github.com/obra/superpowers)** `Skill` `OSS` `Free` `CLI` — Use when you need to reduce token usage, lower API cost, fit work within a context window, or speed up an expensive/slow agent loop. Triggers on phrases like "optimize tokens", "reduce token usage", "save on cost", "fit in context", "contex...
+- **[Agent Loop Patterns](https://github.com/bm629/agent-skills/blob/main/skills/token-optimization/references/agent-loop-patterns.md)** `Skill` `OSS` `Free` `CLI` — Loaded during Steps 6–7 of the token-optimization workflow: model
+- **[Context Management](https://github.com/bm629/agent-skills/blob/main/skills/token-optimization/references/context-management.md)** `Skill` `OSS` `Free` `CLI` — Loaded during Steps 3–5 of the token-optimization workflow: slimming
+- **[Measurement and Budgets](https://github.com/bm629/agent-skills/blob/main/skills/token-optimization/references/measurement-and-budgets.md)** `Skill` `OSS` `Free` `CLI` — Loaded during Step 1 of the token-optimization workflow.
+- **[Output and Verification](https://github.com/bm629/agent-skills/blob/main/skills/token-optimization/references/output-and-verification.md)** `Skill` `OSS` `Free` `CLI` — Loaded during Steps 8–9 of the token-optimization workflow: trimming generated output and verifying that the optimization actually moved the dominant bucket. The SKILL.md body has the headline bullets; this file expands the templates, cookb
+- **[Prompt Caching](https://github.com/bm629/agent-skills/blob/main/skills/token-optimization/references/prompt-caching.md)** `Skill` `OSS` `Free` `CLI` — Loaded during Step 2 of the token-optimization workflow. Provider-specific
+- **[Token Optimization](https://github.com/bm629/agent-skills/blob/main/skills/token-optimization/SKILL.md)** `Skill` `OSS` `Free` `CLI` — Manage context, reduce token usage, and measure the cost and latency of agent workflows.
 
 ---
 
 ## 10. Frontend Development
 
-> **55 tools** in this category
+> **57 tools** in this category
 
 ### ✦ Build Tools & Bundlers
 
@@ -744,7 +750,7 @@
 - **[Rollup](https://rollupjs.org)** `OSS` — Module bundler optimized for JavaScript libraries.
 - **[Rspack](https://www.rspack.dev)** `OSS` — High-performance Rust-based bundler compatible with Webpack.
 - **[Turbopack](https://turbo.build/pack)** `OSS` — Rust-powered successor to Webpack by Vercel.
-- **[Vite](https://vitejs.dev)** `OSS` — Lightning-fast dev server and build tool using native ESM.
+- **[Vite](https://vite.dev/)** `OSS` — Lightning-fast dev server and build tool using native ESM.
 - **[Webpack](https://webpack.js.org)** `OSS` — The battle-tested module bundler for complex apps.
 
 ### ✦ CSS & Styling
@@ -755,10 +761,14 @@
 - **[TypeScript](https://www.typescriptlang.org)** `OSS` — Typed JavaScript superset improving developer productivity.
 - **[UnoCSS](https://unocss.dev)** `OSS` — Instant on-demand atomic CSS engine.
 
+### ✦ Documentation
+
+- **[Fumadocs](https://www.fumadocs.dev/)**  — React framework for documentation sites.
+
 ### ✦ Frameworks & Meta-Frameworks
 
 - **[Alpine.js](https://alpinejs.dev)** `OSS` — Minimal JavaScript framework for adding interactivity to HTML.
-- **[Angular](https://angular.io)** `OSS` — Google's comprehensive enterprise web framework.
+- **[Angular](https://angular.dev/)** `OSS` — Google's comprehensive enterprise web framework.
 - **[Astro](https://astro.build)** `OSS` — Content-focused framework with zero-JS by default.
 - **[HTMX](https://htmx.org)** `OSS` — HTML-driven interactivity without heavy JavaScript.
 - **[Next.js](https://nextjs.org)** `OSS` — The React meta-framework for server-side rendering.
@@ -794,7 +804,11 @@
 - **[TanStack Start](https://tanstack.com/start)** `OSS` — Full-stack React framework built on TanStack Router with end-to-end type safety.
 - **[Tauri](https://tauri.app)** `OSS` — Build small, fast desktop and mobile apps with a web frontend and a Rust core.
 - **[Tiptap](https://tiptap.dev)** `OSS` — Headless rich-text editor framework on ProseMirror for any frontend stack.
-- **[Turborepo](https://turborepo.com)** `OSS` — High-performance build system and caching for JavaScript and TypeScript monorepos.
+- **[Turborepo](https://turborepo.dev/)** `OSS` — High-performance build system and caching for JavaScript and TypeScript monorepos.
+
+### ✦ Runtimes
+
+- **[Deno](https://deno.com/)**  — JavaScript and TypeScript runtime with built-in tooling.
 
 ### ✦ Runtimes & Package Managers
 
@@ -821,7 +835,7 @@
 
 ### ✦ Authoritative Repositories
 
-- **[21st.dev](https://github.com/21st-dev/magic)** `GitHub` `OSS` `Free` — NPM for design engineers: curated marketplace of copy-paste Tailwind and Framer Motion components.
+- **[21st.dev](https://github.com/21st-dev/magic-mcp)** `GitHub` `OSS` `Free` — NPM for design engineers: curated marketplace of copy-paste Tailwind and Framer Motion components.
 - **[Academic Research Skills](https://github.com/jjfroehlich/agent-skills-for-academic-research)** `GitHub` `OSS` `Free` — Scientific literature synthesis, peer review critique, citation checking, and thesis validation.
 - **[Aider](https://github.com/paul-gauthier/aider)** `GitHub` `OSS` `Free` — Terminal pair programmer with git repo map, automatic commit generation, and multi-file editing.
 - **[Anthropic Official Skills](https://github.com/anthropics/skills)** `GitHub` `OSS` `Free` — The official specification and library for skill authoring, document workflows, and prompt engineering protocols.
@@ -922,7 +936,7 @@
 
 ## 13. Learning & Roadmaps
 
-> **67 tools** in this category
+> **70 tools** in this category
 
 ### ✦ Blogs & Communities
 
@@ -932,6 +946,11 @@
 - **[HackerNoon](https://hackernoon.com)** `Free` — Technology stories from real practitioners.
 - **[Martin Fowler Blog](https://martinfowler.com)** `Free` — Architecture and software patterns by Martin Fowler.
 - **[Smashing Magazine](https://www.smashingmagazine.com)** `Free` — Web design and development articles for professionals.
+
+### ✦ Careers
+
+- **[New Grad Positions](https://github.com/SimplifyJobs/New-Grad-Positions)** `GitHub` — Entry-level roles in software engineering, product and quantitative research.
+- **[Summer 2027 Internships](https://github.com/SimplifyJobs/Summer2027-Internships)** `GitHub` — Seasonal internship listings across software, data, product and hardware.
 
 ### ✦ Cheat Sheets
 
@@ -946,7 +965,7 @@
 - **[Educative](https://www.educative.io)** `Paid` — Interactive text-based courses for developers.
 - **[edX](https://www.edx.org)** `Free tier` — Online courses from MIT, Harvard and other institutions.
 - **[freeCodeCamp](https://www.freecodecamp.org)** `Free` — Free coding bootcamp with certifications.
-- **[Frontend Masters](https://frontendmasters.com)** `Paid` — Expert-level frontend and JavaScript video courses.
+- **[Master.dev (formerly Frontend Masters)](https://master.dev/)** `Paid` — Expert-level frontend and JavaScript video courses.
 - **[Pluralsight](https://www.pluralsight.com)** `Paid` — Technology skills platform for enterprise developers.
 - **[Udemy](https://www.udemy.com)** `Paid` — Massive marketplace of affordable courses.
 
@@ -982,6 +1001,10 @@
 - **[Software Engineering Daily](https://softwareengineeringdaily.com)** `Free` `AI` — Daily interviews with software engineers.
 - **[Syntax.fm](https://syntax.fm)** `Free` — Tasty web development treats by Wes Bos and Scott Tolinski.
 - **[The Changelog](https://changelog.com)** `OSS` — Open source and developer community podcast.
+
+### ✦ Project ideas
+
+- **[App Ideas](https://github.com/florinpop17/app-ideas)** `GitHub` — Practice projects organized by difficulty, with user stories and bonus goals.
 
 ### ✦ Ranked Developer Tools
 
@@ -1034,7 +1057,11 @@
 
 ## 15. Media & Creative
 
-> **4 tools** in this category
+> **5 tools** in this category
+
+### ✦ Motion & Animation
+
+- **[Lottielab](https://www.lottielab.com/)**  — Browser-based Lottie animation editor for web and app assets.
 
 ### ✦ Ranked Developer Tools
 
@@ -1066,7 +1093,7 @@
 
 ### ✦ Latest Additions
 
-- **[Neon](https://neon.tech)** `Database` — Serverless Postgres built for the cloud.
+- **[Neon](https://neon.com/)** `Database` — Serverless Postgres built for the cloud.
 
 ---
 
@@ -1138,8 +1165,8 @@
 
 - **[Buildspace](https://buildspace.so)** `Free` — Guided hackathon-style builds for startup ideas.
 - **[Devpost](https://devpost.com)** `Free` — Platform for discovering and entering hackathons.
-- **[Lablab.ai](https://lablab.ai)** `Free` `AI` — AI hackathons with prizes and mentorship.
 - **[MLH](https://mlh.io)** `Free` — Major League Hacking — the official hackathon organizer.
+- **[Starfield Labs (formerly Lablab.ai)](https://starfieldlabs.ai/)** `Free` `AI` — AI hackathons with prizes and mentorship.
 
 ### ✦ Open Source Startups
 
@@ -1166,7 +1193,7 @@
 - **[OpenWeather API](https://openweathermap.org/api)** `Free tier` — Current weather and forecasts for any location.
 - **[Public APIs](https://github.com/public-apis/public-apis)** `Free` — The ultimate list of free APIs for software development.
 - **[RapidAPI Hub](https://rapidapi.com/hub)** `Free tier` — Marketplace of 50,000+ APIs across all categories.
-- **[TMDB API](https://www.themoviedb.org/documentation/api)** `Free` — Free movie and TV show database API.
+- **[TMDB API](https://developer.themoviedb.org/docs/getting-started)** `Free` — Free movie and TV show database API.
 
 ### ✦ Free Images & Media
 
@@ -1238,7 +1265,7 @@
 
 - **[ExifTool](https://exiftool.org)** `OSS` — Read, write and edit metadata in image/video files.
 - **[Security Onion](https://securityonion.net)** `OSS` — Open-source Linux distro for threat hunting.
-- **[Trivy](https://aquasecurity.github.io/trivy)** `OSS` — Container and filesystem vulnerability scanner.
+- **[Trivy](https://github.com/aquasecurity/trivy)** `OSS` — Container and filesystem vulnerability scanner.
 - **[Wazuh](https://wazuh.com)** `OSS` — Open-source security monitoring and SIEM platform.
 
 ---
@@ -1280,7 +1307,7 @@
 
 - **[ActiveCampaign](https://www.activecampaign.com)** `Paid` `AI` — Advanced email marketing with CRM automation.
 - **[Beehiiv](https://www.beehiiv.com)** `Free tier` — Newsletter platform built for growth with monetization.
-- **[ConvertKit](https://convertkit.com)** `Free tier` — Email marketing platform built for creators.
+- **[ConvertKit](https://kit.com/)** `Free tier` — Email marketing platform built for creators.
 - **[Klaviyo](https://www.klaviyo.com)** `Free tier` — Email and SMS marketing platform for e-commerce.
 - **[Mailchimp](https://mailchimp.com)** `Free tier` `AI` — The most popular email marketing and automation platform.
 - **[MailerLite](https://www.mailerlite.com)** `Free` `AI` — Simple email marketing with generous free tier.
@@ -1288,7 +1315,7 @@
 ### ✦ Landing Pages & Waitlists
 
 - **[EarlyBird](https://earlybird.com)** `Paid` — Simple waitlist builder with referral mechanics.
-- **[LaunchList](https://launchlist.net)** `Free tier` — Simple viral waitlist builder for pre-launch apps.
+- **[LaunchList](https://getlaunchlist.com/)** `Free tier` — Simple viral waitlist builder for pre-launch apps.
 - **[Prefinery](https://www.prefinery.com)** `Paid` — Referral-based waitlist and beta invitation tool.
 - **[Viral Loops](https://viral-loops.com)** `Paid` — Referral campaign platform for viral waitlists.
 
@@ -1319,7 +1346,7 @@
 - **[Google Search Console](https://search.google.com/search-console)** `Free` — Free Google tool to monitor search performance.
 - **[Moz](https://moz.com)** `Paid` — SEO software for link building and rank tracking.
 - **[Screaming Frog](https://www.screamingfrog.co.uk)** `Free tier` — Website crawler for technical SEO audits.
-- **[SurferSEO](https://surferseo.com)** `Paid` — AI-driven content optimization for SEO.
+- **[SurferSEO](https://surfer.ai/)** `Paid` — AI-driven content optimization for SEO.
 - **[Ubersuggest](https://neilpatel.com/ubersuggest)** `Free` — Free SEO keyword research and site audit tool.
 
 ### ✦ Social Media & Scheduling
@@ -1367,22 +1394,22 @@
 - **[Chakra UI](https://chakra-ui.com)** `OSS` — Accessible, composable React component library.
 - **[DaisyUI](https://daisyui.com)** `OSS` `AI` — Tailwind CSS component classes for rapid UI building.
 - **[Flowbite](https://flowbite.com)** `OSS` — Open-source Tailwind CSS component library.
+- **[HeroUI (formerly NextUI)](https://heroui.com/)** `OSS` — React UI component library, formerly named NextUI.
 - **[HyperUI](https://www.hyperui.dev)** `Free` — Free open-source Tailwind CSS blocks.
 - **[LangUI](https://www.langui.dev)** `OSS` `AI` — Tailwind components specifically designed for AI apps.
 - **[Magic UI](https://magicui.design)** `OSS` — Stunning animated components to level up landing pages.
 - **[Mantine](https://mantine.dev)** `OSS` — Full-featured React component library with hooks.
 - **[Material UI (MUI)](https://mui.com)** `OSS` — Mature Material Design React component library.
 - **[Neobrutalism Components](https://neobrutalism.dev)** `OSS` — Bold neobrutalist visual style components.
-- **[NextUI](https://nextui.org)** `OSS` — Modern defaults for product interfaces with Next.js.
-- **[PrimeReact](https://primereact.org)** `OSS` — Enterprise-grade React component suite.
+- **[PrimeReact](https://primereact.dev/)** `OSS` — Enterprise-grade React component suite.
 - **[Radix UI](https://www.radix-ui.com)** `OSS` — Accessible, unstyled React primitives for custom design systems.
 - **[Shadcn UI](https://ui.shadcn.com)** `OSS` — Copy-paste React components built on Radix with full styling control.
 - **[Tailwind UI](https://tailwindui.com)** `Paid` `AI` — Official pre-designed HTML and React templates from Tailwind team.
 
 ### ✦ Figma Plugins
 
-- **[Autoflow](https://www.figma.com/community/plugin/733902567826686738/autoflow)** `Free tier` — Draw flows and user journeys in Figma.
-- **[Blush Plugin](https://blush.design/figma-plugin)** `Free tier` — Create and customize illustrations in Figma.
+- **[Autoflow](https://www.figma.com/community/plugin/733902567457592893/autoflow)** `Free tier` — Draw flows and user journeys in Figma.
+- **[Blush Plugin](https://docs.blush.design/)** `Free tier` — Create and customize illustrations in Figma.
 - **[Content Reel](https://www.figma.com/community/plugin/731627216655469013/content-reel)** `Free` — Pull text strings, images and icons into Figma.
 - **[Iconify for Figma](https://www.figma.com/community/plugin/735098390272716381/iconify)** `Free` — Access 200,000+ icons directly in Figma.
 - **[Unsplash for Figma](https://www.figma.com/community/plugin/738454987945972471/unsplash)** `Free` — Insert beautiful, free images directly into Figma.
@@ -1454,7 +1481,7 @@
 
 - **[Anime.js](https://animejs.com)** `OSS` — Lightweight JavaScript animation library.
 - **[AutoAnimate](https://auto-animate.formkit.com)** `OSS` — One-line drop-in smooth animations for React/Vue.
-- **[Framer Motion](https://www.framer.com/motion)** `OSS` — Production-ready React animation library.
+- **[Framer Motion](https://motion.dev/)** `OSS` — Production-ready React animation library.
 - **[GSAP](https://gsap.com)** `Free` — Industry-standard JavaScript animation library.
 - **[LottieFiles](https://lottiefiles.com)** `Free tier` — Lightweight JSON animation player for web/mobile.
 - **[Motion One](https://motion.dev)** `OSS` — Next-generation web animations library, tiny footprint.
@@ -1497,7 +1524,7 @@
 - **[CollectUI](https://collectui.com)** `Free` — Daily UI challenge inspiration gallery.
 - **[Dribbble](https://dribbble.com)** `Free` — Design community showcasing shots from world-class designers.
 - **[Flowrift](https://flowrift.com)** `Free tier` — Curated UI patterns with Tailwind code.
-- **[Godly](https://godly.website)** `Free` — Showcases websites with advanced animations and layouts.
+- **[Godly (now Recent)](https://recent.design/)** `Free` — Curated web design inspiration available through Recent.
 - **[Land-book](https://land-book.com)** `Free tier` — Curated collection of the web's best landing pages.
 - **[Lapa Ninja](https://www.lapa.ninja)** `Free` — Landing page design inspiration with free resources.
 - **[Mobbin](https://mobbin.com)** `Free tier` — The definitive catalog of mobile and web interface flows.
@@ -1508,20 +1535,21 @@
 
 ## 25. Vibe Coding
 
-> **30 tools** in this category
+> **31 tools** in this category
 
 ### ✦ AI Coding Assistants
 
 - **[Aider](https://aider.chat)** `OSS` `AI` — Open-source AI pair programmer in your terminal.
 - **[Amazon CodeWhisperer](https://aws.amazon.com/codewhisperer)** `Free tier` `AI` — AWS AI coding companion with security scanning.
 - **[Claude Code](https://claude.ai/code)** `Paid` `AI` — Terminal-native AI agent from Anthropic that writes, runs and fixes code.
-- **[Codeium](https://codeium.com)** `Free` `AI` — Free AI code completions for 70+ programming languages.
 - **[Continue.dev](https://continue.dev)** `OSS` `AI` — Open-source AI code assistant for any IDE.
 - **[Cursor](https://www.cursor.com)** `Free tier` — AI-first code editor (VSCode fork) with inline completions.
+- **[Devin Desktop (formerly Windsurf)](https://devin.ai/desktop)** `Free tier` `AI` — Agentic development environment formerly known as Windsurf.
 - **[GitHub Copilot](https://github.com/features/copilot)** `Free tier` `AI` — AI pair programmer by GitHub and OpenAI.
-- **[Replit Ghostwriter](https://replit.com/ai)** `Free tier` `AI` — AI coding assistant inside Replit's browser IDE.
-- **[Tabnine](https://www.tabnine.com)** `Free tier` `AI` — Privacy-first AI code completion trained on your codebase.
-- **[Windsurf](https://codeium.com/windsurf)** `Free tier` `AI` — Agentic IDE by Codeium with Cascade AI flows.
+- **[OpenCode](https://opencode.ai/docs/)**  — Open-source coding agent for use with supported models and tools.
+- **[Replit Agent (formerly Ghostwriter)](https://replit.com/products/agent)** `Free tier` `AI` — AI app building and coding tools within the Replit environment.
+- **[Tabnine](https://docs.tabnine.com/main)** `Free tier` `AI` — Privacy-first AI code completion trained on your codebase.
+- **[Windsurf Plugin (formerly Codeium)](https://marketplace.windsurf.com/namespace/Codeium)** `Free` `AI` — Legacy editor extension listing for Codeium autocomplete and chat.
 - **[Zed](https://zed.dev)** `OSS` `AI` — Lightning-fast collaborative code editor with AI built-in.
 
 ### ✦ Full-Stack AI App Builders

@@ -1,504 +1,371 @@
-import { useState, useMemo, useEffect, useRef } from "react";
-import { SearchDock } from "@/components/ui/SearchDock";
-import { ToolCard } from "@/components/ui/ToolCard";
-import { tools } from "@/lib/toolsData";
-import { 
-  Search, 
-  SlidersHorizontal, 
-  ArrowUp, 
-  X, 
-  Sparkles, 
-  RotateCcw,
-  Check,
-  Flame,
-  Clock
+import { useState, useMemo } from "react";
+import { Link, useLocation, useSearch } from "wouter";
+import {
+  Search,
+  SlidersHorizontal,
+  X,
+  Shuffle,
+  ArrowRight,
 } from "lucide-react";
-import Fuse from "fuse.js";
-import { useSearch, useLocation } from "wouter";
+import { toast } from "sonner";
+import {
+  catalog,
+  directoryGroup,
+  index,
+  facets,
+  types,
+  search,
+  type Entry,
+} from "@/lib/catalog";
+import { Card, Modal, Logo } from "@/components/Workbench";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useWorkspace } from "@/lib/workspace";
 
-// Filter definition groups
-const PRICING_OPTIONS = ["Free", "Free tier", "OSS", "Paid"] as const;
-const ECOSYSTEM_OPTIONS = ["React", "Node", "Python", "Rust", "Go", "TypeScript"] as const;
-const FEATURE_OPTIONS = ["AI", "Cloud", "Self-hosted", "CLI", "API"] as const;
-
+const collections: Record<string, string[]> = {
+  "Lyra picks": catalog.filter(t => t.rank < 999).map(t => t.id),
+  "Project ideas": [
+    "app-ideas",
+    "build-your-own-x",
+    "karan-projects",
+    "project-based-learning",
+    "awesome-llm-apps",
+  ],
+  "Internships & careers": [
+    "summer-internships",
+    "new-grad",
+    "coding-interview-university",
+    "system-design-primer",
+  ],
+  "Free APIs": [
+    "public-apis",
+    "new-open-meteo",
+    "openweather-api",
+    "new-jsonplaceholder",
+    "new-free-for-dev",
+  ],
+  "Creative studio": [
+    "figma",
+    "rive",
+    "lottiefiles",
+    "penpot",
+    "new-photopea",
+    "new-ffmpeg",
+    "spline",
+    "lottielab",
+  ],
+  "Agent skills": catalog
+    .filter(
+      t =>
+        t.type === "Skills" ||
+        (t.type === "Repos" && /skill|superpowers/i.test(t.name))
+    )
+    .map(t => t.id),
+};
+const categories = Array.from(
+  new Set(catalog.map(t => directoryGroup(t.category)))
+).sort();
 export function Directory() {
-  usePageTitle(`Directory — ${tools.length}+ Builder Tools`);
-  const [, setLocation] = useLocation();
-  const searchString = useSearch();
-  const params = new URLSearchParams(searchString);
-  
-  const initialCategory = params.get("category") || "All";
-  const initialTags = params.get("tags")?.split(",").filter(Boolean) || [];
-  const initialSort = (params.get("sort") as "featured" | "newest") || "featured";
-  const initialSearch = params.get("q") || "";
-
-  const [activeCategory, setActiveCategoryState] = useState<string>(initialCategory);
-  const [selectedTags, setSelectedTagsState] = useState<string[]>(initialTags);
-  const [sortBy, setSortByState] = useState<"featured" | "newest">(initialSort);
-  const [searchQuery, setSearchQueryState] = useState(initialSearch);
-  const [showBackToTop, setShowBackToTop] = useState(false);
-  const [activeFilterDropdown, setActiveFilterDropdown] = useState<string | null>(null);
-
-  // Progressive rendering for mobile performance & smooth scrolling with 1,100+ tools
-  const INITIAL_DISPLAY_COUNT = 36;
-  const [displayCount, setDisplayCount] = useState(INITIAL_DISPLAY_COUNT);
-  const loadMoreRef = useRef<HTMLDivElement>(null);
-
-  // Reset display count when active filters or search query change
-  useEffect(() => {
-    setDisplayCount(INITIAL_DISPLAY_COUNT);
-  }, [activeCategory, selectedTags, sortBy, searchQuery]);
-
-  // Centralized URL sync helper
-  const updateUrl = (category: string, tags: string[], sort: string, q: string) => {
-    const newParams = new URLSearchParams();
-    if (category !== "All") newParams.set("category", category);
-    if (tags.length > 0) newParams.set("tags", tags.join(","));
-    if (sort !== "featured") newParams.set("sort", sort);
-    if (q) newParams.set("q", q);
-    const query = newParams.toString();
-    const newUrl = `/directory${query ? `?${query}` : ""}`;
-    window.history.pushState({}, "", newUrl);
-  };
-
-  const setActiveCategory = (cat: string) => {
-    setActiveCategoryState(cat);
-    updateUrl(cat, selectedTags, sortBy, searchQuery);
-  };
-
-  const toggleTag = (tag: string) => {
-    const next = selectedTags.includes(tag)
-      ? selectedTags.filter(t => t !== tag)
-      : [...selectedTags, tag];
-    setSelectedTagsState(next);
-    updateUrl(activeCategory, next, sortBy, searchQuery);
-  };
-
-  const removeTag = (tag: string) => {
-    const next = selectedTags.filter(t => t !== tag);
-    setSelectedTagsState(next);
-    updateUrl(activeCategory, next, sortBy, searchQuery);
-  };
-
-  const setSortBy = (sort: "featured" | "newest") => {
-    setSortByState(sort);
-    updateUrl(activeCategory, selectedTags, sort, searchQuery);
-  };
-
-  const handleSearchChange = (q: string) => {
-    setSearchQueryState(q);
-    updateUrl(activeCategory, selectedTags, sortBy, q);
-  };
-
-  // Sync state if user navigates back/forward or if route query string changes
-  useEffect(() => {
-    const currentParams = new URLSearchParams(searchString || window.location.search);
-    setActiveCategoryState(currentParams.get("category") || "All");
-    setSelectedTagsState(currentParams.get("tags")?.split(",").filter(Boolean) || []);
-    setSortByState((currentParams.get("sort") as "featured" | "newest") || "featured");
-    setSearchQueryState(currentParams.get("q") || "");
-  }, [searchString]);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      const currentParams = new URLSearchParams(window.location.search);
-      setActiveCategoryState(currentParams.get("category") || "All");
-      setSelectedTagsState(currentParams.get("tags")?.split(",").filter(Boolean) || []);
-      setSortByState((currentParams.get("sort") as "featured" | "newest") || "featured");
-      setSearchQueryState(currentParams.get("q") || "");
-    };
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  // Back to top scroll listener
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 600);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Scroll to top when category changes
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [activeCategory]);
-
-  // Unique categories list with count
-  const categoriesWithCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    tools.forEach(t => {
-      counts[t.category] = (counts[t.category] || 0) + 1;
+  usePageTitle("Discover");
+  const params = new URLSearchParams(useSearch());
+  const [, navigate] = useLocation();
+  const q = params.get("q") || "",
+    type = params.get("type") || "All",
+    category = params.get("category") || "All",
+    sort = params.get("sort") || "featured",
+    collection = params.get("collection") || "";
+  const tags = params.get("tags")?.split(",").filter(Boolean) || [];
+  const page = Math.max(1, Number.parseInt(params.get("page") || "1") || 1);
+  const [sheet, setSheet] = useState(false);
+  const [comparing, setComparing] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const workspace = useWorkspace();
+  const project = workspace.projects.find(p => p.id === params.get("project"));
+  function change(values: Record<string, string>, replace = false) {
+    if (!values.page) params.delete("page");
+    for (const [key, value] of Object.entries(values))
+      if (value && value !== "All") params.set(key, value);
+      else params.delete(key);
+    navigate("/directory" + (params.size ? "?" + params : ""), { replace });
+  }
+  const matches = useMemo(() => search(q), [q]);
+  const base = matches.filter(
+    t =>
+      (type === "All" || type === t.type) &&
+      (category === "All" ||
+        category === t.category ||
+        category === directoryGroup(t.category)) &&
+      (!collection || collections[collection]?.includes(t.id))
+  );
+  function filter(t: Entry, except = "") {
+    return Object.entries(facets).every(
+      ([key, options]) =>
+        key === except ||
+        !options.some(o => tags.includes(o)) ||
+        options.some(o => tags.includes(o) && t.flags.includes(o))
+    );
+  }
+  const results = base.filter(t => filter(t));
+  if (sort === "name") results.sort((a, b) => a.name.localeCompare(b.name));
+  if (sort === "newest")
+    results.sort((a, b) =>
+      (b.createdAt || "").localeCompare(a.createdAt || "")
+    );
+  const toggle = (value: string) =>
+    change({
+      tags: (tags.includes(value)
+        ? tags.filter(x => x !== value)
+        : [...tags, value]
+      ).join(","),
     });
-    const sortedCats = Object.keys(counts).sort();
-    return [
-      { name: "All", count: tools.length },
-      ...sortedCats.map(cat => ({ name: cat, count: counts[cat] }))
-    ];
-  }, []);
-
-  // Fuse search index
-  const fuse = useMemo(() => new Fuse(tools, {
-    keys: [
-      { name: "name", weight: 3 },
-      { name: "category", weight: 1.5 },
-      { name: "tags", weight: 1.5 },
-      { name: "description", weight: 0.8 }
-    ],
-    threshold: 0.28,
-  }), []);
-
-  // Filtered and sorted tools
-  const filteredTools = useMemo(() => {
-    let result = searchQuery 
-      ? fuse.search(searchQuery).map(r => r.item)
-      : tools;
-      
-    if (activeCategory !== "All") {
-      result = result.filter(t => t.category === activeCategory);
-    }
-    
-    if (selectedTags.length > 0) {
-      result = result.filter(tool =>
-        selectedTags.every(tag => {
-          // Special tag matches
-          if (tag === "AI") {
-            return tool.tags.some(t => t.toLowerCase().includes("ai") || t.toLowerCase().includes("llm")) ||
-                   tool.name.toLowerCase().includes("ai") ||
-                   tool.category.toLowerCase().includes("ai");
-          }
-          if (tag === "OSS") {
-            return tool.tags.some(t => t.toLowerCase() === "oss" || t.toLowerCase() === "open-source");
-          }
-          if (tag === "Free") {
-            return tool.tags.includes("Free");
-          }
-          if (tag === "Free tier") {
-            return tool.tags.includes("Free tier");
-          }
-          if (tag === "Paid") {
-            return tool.tags.includes("Paid");
-          }
-          // Default tag or text match
-          return tool.tags.includes(tag) || 
-                 tool.name.toLowerCase().includes(tag.toLowerCase()) || 
-                 tool.description.toLowerCase().includes(tag.toLowerCase());
-        })
-      );
-    }
-
-    // "featured" keeps the curated order
-    if (sortBy === "newest") {
-      result = [...result].sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-    }
-    
-    return result;
-  }, [activeCategory, selectedTags, sortBy, searchQuery, fuse]);
-
-  // Sliced tools for high-performance rendering
-  const visibleTools = useMemo(() => {
-    return filteredTools.slice(0, displayCount);
-  }, [filteredTools, displayCount]);
-
-  const clearAllFilters = () => {
-    setActiveCategoryState("All");
-    setSelectedTagsState([]);
-    setSortByState("featured");
-    setSearchQueryState("");
-    updateUrl("All", [], "featured", "");
-  };
-
-  const hasActiveFilters = activeCategory !== "All" || selectedTags.length > 0 || searchQuery !== "";
-
-  return (
-    <div className="min-h-screen bg-transparent pt-28 pb-32">
-      <div className="container max-w-[1440px] px-4 sm:px-6">
-        
-        {/* Page Title & Search Bar Header */}
-        <div className="mb-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#e8702a] mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                The Universal Directory
-              </div>
-              <h1 className="text-white text-3xl sm:text-5xl font-playfair italic tracking-tight">
-                All Tools. <span className="font-sans not-italic font-light text-white/75">Faceted & Verified.</span>
-              </h1>
-            </div>
-
-            {/* Sort Controls */}
-            <div className="flex items-center gap-2 self-start md:self-auto">
-              <span className="text-xs text-white/80 font-medium">Sort by:</span>
-              <div className="inline-flex p-1 rounded-full bg-white/[0.08] border border-white/15">
-                <button
-                  onClick={() => setSortBy("featured")}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                    sortBy === "featured"
-                      ? "bg-white/20 text-white shadow-sm font-semibold"
-                      : "text-white/70 hover:text-white"
-                  }`}
-                >
-                  <Flame className="w-3 h-3 text-[#e8702a]" />
-                  Featured
-                </button>
-                <button
-                  onClick={() => setSortBy("newest")}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                    sortBy === "newest"
-                      ? "bg-white/20 text-white shadow-sm font-semibold"
-                      : "text-white/70 hover:text-white"
-                  }`}
-                >
-                  <Clock className="w-3 h-3" />
-                  Newest
-                </button>
-              </div>
-            </div>
-          </div>
-
-            {/* Search Input Bar */}
-            <div className="relative w-full">
-              <div className="absolute inset-y-0 left-0 pl-4 sm:pl-5 flex items-center pointer-events-none text-white/70">
-                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
-              </div>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder={`Search ${tools.length}+ tools... (e.g. Supabase, AI, auth)`}
-                className="w-full h-12 sm:h-14 pl-11 sm:pl-14 pr-10 sm:pr-12 bg-white/[0.08] backdrop-blur-md border border-white/20 rounded-xl sm:rounded-2xl text-white text-sm sm:text-base placeholder:text-white/60 focus:outline-none focus:border-[#e8702a]/70 focus:bg-white/[0.12] transition-all shadow-lg"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => handleSearchChange("")}
-                  className="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center text-white/70 hover:text-white transition-colors"
-                  aria-label="Clear search"
-                >
-                  <X className="w-4 h-4 sm:w-5 sm:h-5" />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Category Pill Bar - Sleek Horizontal Swipe on Mobile (<md), Clean Wrap on Desktop (>=md) */}
-          <div className="relative mb-3 sm:mb-6">
-            <div className="flex items-center gap-1.5 sm:gap-2 py-1 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap md:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0 snap-x">
-              {categoriesWithCounts.map((cat) => {
-                const isSelected = activeCategory === cat.name;
-                return (
-                  <button
-                    key={cat.name}
-                    onClick={() => setActiveCategory(cat.name)}
-                    className={`shrink-0 snap-start flex items-center gap-1.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs font-medium transition-all duration-200 border whitespace-nowrap ${
-                      isSelected
-                        ? "bg-[#e8702a] text-white border-[#e8702a] shadow-[0_0_15px_rgba(232,112,42,0.4)] font-semibold"
-                        : "bg-white/[0.08] border-white/15 text-white/95 hover:bg-white/15 hover:text-white hover:border-white/30"
-                    }`}
-                  >
-                    <span>{cat.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-medium ${
-                      isSelected ? "bg-white/25 text-white font-bold" : "bg-white/15 text-white/80"
-                    }`}>
-                      {cat.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Faceted Filter Bar: Horizontal swipeable on Mobile (<md), clean flex on Desktop */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap md:flex-wrap pb-3 sm:pb-5 border-b border-white/15 mb-4 sm:mb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
-            <div className="shrink-0 flex items-center gap-1.5 text-xs text-white/85 font-semibold mr-1">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-white/75" />
-              <span>Filters:</span>
-            </div>
-
-            {/* Pricing Chips */}
-            <div className="shrink-0 flex items-center gap-1 sm:gap-1.5">
-              {PRICING_OPTIONS.map((price) => (
-                <button
-                  key={price}
-                  onClick={() => toggleTag(price)}
-                  className={`text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border transition-all whitespace-nowrap ${
-                    selectedTags.includes(price)
-                      ? "bg-white/25 text-white border-white/40 font-semibold shadow-sm"
-                      : "bg-white/[0.08] border-white/15 text-white/90 hover:text-white hover:bg-white/15 hover:border-white/30 font-medium"
-                  }`}
-                >
-                  {price}
-                </button>
-              ))}
-            </div>
-
-            <div className="w-[1px] h-3.5 bg-white/20 shrink-0 mx-0.5 sm:mx-1" />
-
-            {/* Ecosystem Chips */}
-            <div className="shrink-0 flex items-center gap-1 sm:gap-1.5">
-              {ECOSYSTEM_OPTIONS.map((eco) => (
-                <button
-                  key={eco}
-                  onClick={() => toggleTag(eco)}
-                  className={`text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border transition-all whitespace-nowrap ${
-                    selectedTags.includes(eco)
-                      ? "bg-white/25 text-white border-white/40 font-semibold shadow-sm"
-                      : "bg-white/[0.08] border-white/15 text-white/90 hover:text-white hover:bg-white/15 hover:border-white/30 font-medium"
-                  }`}
-                >
-                  {eco}
-                </button>
-              ))}
-            </div>
-
-            <div className="w-[1px] h-3.5 bg-white/20 shrink-0 mx-0.5 sm:mx-1" />
-
-            {/* Feature Chips */}
-            <div className="shrink-0 flex items-center gap-1 sm:gap-1.5">
-              {FEATURE_OPTIONS.map((feat) => (
-                <button
-                  key={feat}
-                  onClick={() => toggleTag(feat)}
-                  className={`text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border transition-all whitespace-nowrap ${
-                    selectedTags.includes(feat)
-                      ? "bg-white/25 text-white border-white/40 font-semibold shadow-sm"
-                      : "bg-white/[0.08] border-white/15 text-white/90 hover:text-white hover:bg-white/15 hover:border-white/30 font-medium"
-                  }`}
-                >
-                  {feat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-        {/* Active Filters Ribbon & Results Count */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-white/75 font-medium">
-              Showing <span className="text-white font-semibold">{filteredTools.length}</span> of <span className="text-white font-semibold">{tools.length}</span> tools
-            </span>
-
-            {hasActiveFilters && (
-              <>
-                <span className="text-foreground/30">•</span>
-                {activeCategory !== "All" && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-[#e8702a]/15 text-[#e8702a] border border-[#e8702a]/30 font-medium">
-                    Category: {activeCategory}
-                    <button 
-                      onClick={() => setActiveCategory("All")}
-                      className="hover:text-white"
-                      aria-label="Remove category filter"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-                {selectedTags.map((tag) => (
-                  <span 
-                    key={tag}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-white/10 text-white border border-white/15 font-medium"
-                  >
-                    {tag}
-                    <button 
-                      onClick={() => removeTag(tag)}
-                      className="hover:text-red-400"
-                      aria-label={`Remove ${tag} filter`}
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                ))}
-                {searchQuery && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-white/10 text-white border border-white/15 font-medium">
-                    Search: "{searchQuery}"
-                    <button 
-                      onClick={() => handleSearchChange("")}
-                      className="hover:text-red-400"
-                      aria-label="Clear search filter"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-                <button
-                  onClick={clearAllFilters}
-                  className="text-xs text-[#e8702a] hover:underline flex items-center gap-1 ml-2 font-medium"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  Reset all
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* 3-Column Responsive ToolCard Grid */}
-        {filteredTools.length > 0 ? (
-          <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 animate-[heroFadeUp_0.4s_ease-out]">
-              {visibleTools.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} />
-              ))}
-            </div>
-
-            {/* Progressive Loading Controls for 1,100+ Tools */}
-            {filteredTools.length > displayCount && (
-              <div className="flex flex-col items-center justify-center mt-12 sm:mt-16 gap-3 pb-8">
-                <button
-                  onClick={() => setDisplayCount((prev) => Math.min(prev + 36, filteredTools.length))}
-                  className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-medium text-sm transition-all duration-300 shadow-xl hover:border-[#e8702a]/60 hover:shadow-[0_0_25px_rgba(232,112,42,0.25)] active:scale-95"
-                >
-                  <Sparkles className="w-4 h-4 text-[#e8702a]" />
-                  <span>Load More Tools</span>
-                  <span className="text-xs text-white/60 font-mono">({visibleTools.length} of {filteredTools.length})</span>
-                </button>
-                <button
-                  onClick={() => setDisplayCount(filteredTools.length)}
-                  className="text-xs text-white/50 hover:text-white transition-colors underline underline-offset-4"
-                >
-                  Show all {filteredTools.length} tools
-                </button>
-              </div>
-            )}
-          </>
-        ) : (
-          /* Empty State */
-          <div className="flex flex-col items-center justify-center py-28 text-center border border-dashed border-white/10 rounded-3xl bg-surface/50 p-8">
-            <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-foreground/40 mb-5">
-              <Search className="w-8 h-8" />
-            </div>
-            <h3 className="text-white text-xl font-semibold mb-2">No tools match your criteria</h3>
-            <p className="text-text-secondary text-sm max-w-md mx-auto mb-6">
-              Try broadening your category selection or clearing some of the active filter tags.
-            </p>
-            <button
-              onClick={clearAllFilters}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(232,112,42,0.3)]"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Reset All Filters
-            </button>
-          </div>
-        )}
-
-      </div>
-
-      {/* Back to top floating pill */}
-      {showBackToTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-surface/90 border border-white/20 text-white shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95 transition-all"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp className="w-5 h-5" />
+  const reset = () =>
+    change({ tags: "", category: "", collection: "", q: "", type: "" });
+  const filters = (
+    <>
+      <div className="line">
+        <strong>Filters</strong>
+        <button className="quiet" onClick={reset}>
+          Reset
         </button>
+      </div>
+      <label>
+        Area
+        <select
+          value={category}
+          onChange={e => change({ category: e.target.value })}
+        >
+          {[...new Set(["All", ...categories, category])].map(c => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Collection
+        <select
+          value={collection}
+          onChange={e => change({ collection: e.target.value })}
+        >
+          <option value="">All collections</option>
+          {Object.keys(collections).map(c => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+      </label>
+      {Object.entries(facets).map(([group, options]) => (
+        <fieldset key={group}>
+          <legend>{group}</legend>
+          {options.map(o => {
+            const count = base.filter(
+              t => t.flags.includes(o) && filter(t, group)
+            ).length;
+            return (
+              <label className="row" key={o}>
+                <input
+                  type="checkbox"
+                  checked={tags.includes(o)}
+                  disabled={!count && !tags.includes(o)}
+                  onChange={() => toggle(o)}
+                />
+                {o === "OSS" ? "Open source" : o}
+                <small>{count}</small>
+              </label>
+            );
+          })}
+        </fieldset>
+      ))}
+    </>
+  );
+  const active = !!(
+    tags.length ||
+    q ||
+    category !== "All" ||
+    collection ||
+    type !== "All"
+  );
+  const last = Math.max(1, Math.ceil(results.length / 24));
+  const current = Math.min(page, last);
+  function turn(n: number) {
+    change({ page: String(n) });
+    window.scrollTo(0, 0);
+  }
+  return (
+    <>
+      <section className="hero">
+        <h1>
+          What are you <em>building?</em>
+        </h1>
+        <Link
+          className="weekend"
+          aria-label="Weekend builder"
+          title="Weekend builder"
+          href="/blueprints?weekend=1"
+        >
+          <Shuffle />
+          <span>Weekend builder</span>
+          <ArrowRight />
+        </Link>
+        <div className="search">
+          <Search />
+          <input
+            type="search"
+            aria-label="Search catalog"
+            value={q}
+            placeholder="Search tools, skills, repos and APIs…"
+            onChange={e => change({ q: e.target.value }, true)}
+          />
+        </div>
+      </section>
+      <div className="tabs catalogTabs">
+        {types.map(t => (
+          <button
+            key={t}
+            aria-pressed={t === type}
+            onClick={() =>
+              change({ type: t, collection: "", category: "", tags: "" })
+            }
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      {project && (
+        <Link className="action" href={"/stack?project=" + project.id}>
+          Return to {project.name} →
+        </Link>
       )}
-
-      <SearchDock hideTrigger={true} />
-    </div>
+      <div className="browser">
+        <aside>{filters}</aside>
+        <section>
+          <div className="line results">
+            <h2 aria-live="polite">
+              {active ? "Results" : "Catalog"} <small>{results.length}</small>
+            </h2>
+            <button className="mobile" onClick={() => setSheet(true)}>
+              <SlidersHorizontal />
+              Filters{tags.length ? " · " + tags.length : ""}
+            </button>
+            <select
+              aria-label="Sort results"
+              value={sort}
+              onChange={e => change({ sort: e.target.value })}
+            >
+              <option value="featured">{q ? "Relevance" : "Featured"}</option>
+              <option value="name">A–Z</option>
+              <option value="newest">Date added</option>
+            </select>
+          </div>
+          <div className="row wrap">
+            {[...tags, category === "All" ? "" : category, collection]
+              .filter(Boolean)
+              .map(x => (
+                <button
+                  key={x}
+                  onClick={() =>
+                    x === category
+                      ? change({ category: "" })
+                      : x === collection
+                        ? change({ collection: "" })
+                        : toggle(x)
+                  }
+                >
+                  {x}
+                  <X />
+                </button>
+              ))}
+          </div>
+          {!results.length && (
+            <div className="panel">
+              <h2>No matches</h2>
+              <button onClick={reset}>Clear search and filters</button>
+            </div>
+          )}
+          <div className="grid">
+            {results.slice((current - 1) * 24, current * 24).map(item => (
+              <Card
+                key={item.id}
+                item={item}
+                selected={comparing.includes(item.id)}
+                compare={() => {
+                  if (comparing.includes(item.id))
+                    setComparing(comparing.filter(id => id !== item.id));
+                  else if (comparing.length < 3)
+                    setComparing([...comparing, item.id]);
+                  else toast("Choose up to three entries");
+                }}
+              />
+            ))}
+          </div>
+          {last > 1 && (
+            <div className="line pager">
+              <button
+                disabled={current === 1}
+                onClick={() => turn(current - 1)}
+              >
+                Previous
+              </button>
+              {current} / {last}
+              <button
+                disabled={current === last}
+                onClick={() => turn(current + 1)}
+              >
+                Next
+              </button>
+            </div>
+          )}
+        </section>
+      </div>
+      {sheet && (
+        <Modal title="Refine results" close={() => setSheet(false)}>
+          {filters}
+          <button className="primary apply" onClick={() => setSheet(false)}>
+            Show {results.length} results
+          </button>
+        </Modal>
+      )}
+      {comparing.length > 0 && (
+        <div className="tray row">
+          <button onClick={() => setComparing([])}>Clear</button>
+          <button
+            className="primary"
+            disabled={comparing.length < 2}
+            onClick={() => setCompareOpen(true)}
+          >
+            Compare ({comparing.length}/3)
+          </button>
+        </div>
+      )}
+      {compareOpen && (
+        <Modal title="Compare choices" close={() => setCompareOpen(false)}>
+          {comparing.map(id => {
+            const t = index.get(id)!;
+            return (
+              <div key={id} className="panel">
+                <div className="row">
+                  <Logo item={t} />
+                  <strong>{t.name}</strong>
+                </div>
+                <p>{t.description}</p>
+                {Object.entries(facets).map(([label, options]) => (
+                  <div key={label} className="line">
+                    {label}
+                    <small>
+                      {options.filter(o => t.flags.includes(o)).join(", ") ||
+                        "Unknown"}
+                    </small>
+                  </div>
+                ))}
+                <a
+                  className="action"
+                  href={t.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Check source ↗
+                </a>
+              </div>
+            );
+          })}
+        </Modal>
+      )}
+    </>
   );
 }
-
-export default Directory;

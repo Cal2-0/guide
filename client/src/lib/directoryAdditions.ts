@@ -12,7 +12,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-eval-harness-builder",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -26,7 +26,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-llm-cost-and-latency-optimizer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -40,7 +40,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-mcp-server-builder",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -54,7 +54,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-prompt-engineering-mastery",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -68,7 +68,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-rag-pipeline-architect",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -82,7 +82,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-rag-pipeline",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -97,7 +97,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Backend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-api-design-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -112,7 +112,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Backend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-caching-and-invalidation",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -127,7 +127,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Backend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-distributed-queue-and-jobs",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -142,7 +142,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Backend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-migration-safety-guard",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -157,7 +157,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Backend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-query-performance-optimizer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -172,7 +172,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Backend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-schema-and-db-architect",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -186,7 +186,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-data-leakage-and-split-auditor",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -200,7 +200,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-dataset-provenance-and-hygiene",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -214,7 +214,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-ml-model-evaluation-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -228,7 +228,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-reproducibility-auditor",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -242,7 +242,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-adr-architecture-decision-record",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -256,7 +256,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-developer-onboarding-architect",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -270,7 +270,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-git-worktree-and-branch-discipline",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -284,7 +284,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-prd-product-requirements-writer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -298,7 +298,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-readme-architect",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -313,7 +313,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Frontend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-a11y-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -328,7 +328,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Frontend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-a11y-wcag-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -343,7 +343,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Frontend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-dashboard-data-viz",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -358,7 +358,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Frontend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-design-system-tokens",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -373,7 +373,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Frontend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-form-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -388,7 +388,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Frontend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-impeccable-design-critique",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -403,7 +403,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Frontend"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-responsive-layout-architect",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -417,7 +417,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-competitor-teardown",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -431,7 +431,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-mvp-scope-optimizer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -445,7 +445,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-project-helper",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -459,7 +459,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-project-idea-generator",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -473,7 +473,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-rambler-to-spec",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -487,7 +487,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-technical-roadmap-builder",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -502,7 +502,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Security"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-container-and-dockerfile-hardening",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -517,7 +517,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Security"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-dockerfile-optimizer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -532,7 +532,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Security"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-llm-app-security",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -547,7 +547,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Security"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-owasp-top10-security-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -562,7 +562,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Security"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-secrets-and-env-sanitizer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -577,7 +577,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Security"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-supply-chain-security-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -592,7 +592,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Security"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-threat-modeling-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -607,7 +607,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-code-review-adversary",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -622,7 +622,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-code-review-audit",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -637,7 +637,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-e2e-playwright-architect",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -652,7 +652,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-e2e-playwright",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -667,7 +667,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-flaky-test-doctor",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -682,7 +682,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-systematic-debugging",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -697,7 +697,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-test-driven-development",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -712,13 +712,13 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "Testing"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-verification-before-completion",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
     "id": "skill-skill",
     "name": "Token Optimization",
-    "description": "Use when you need to reduce token usage, lower API cost, fit work within a context window, or speed up an expensive/slow agent loop. Triggers on phrases like \"optimize tokens\", \"reduce token usage\", \"save on cost\", \"fit in context\", \"contex...",
+    "description": "Manage context, reduce token usage, and measure the cost and latency of agent workflows.",
     "category": "Engineering Skills",
     "subcategory": "Token & Context Optimization",
     "tags": [
@@ -727,7 +727,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "CLI"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-skill",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -742,7 +742,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "CLI"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-agent-loop-patterns",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -757,7 +757,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "CLI"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-context-management",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -772,7 +772,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "CLI"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-measurement-and-budgets",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -787,7 +787,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "CLI"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-output-and-verification",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -802,7 +802,7 @@ export const directoryAdditions: Tool[] = [
       "Free",
       "CLI"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-prompt-caching",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -816,7 +816,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-academic-literature-review",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -830,7 +830,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-conversion-copywriter",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -844,7 +844,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-cover-letter-writer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -858,13 +858,13 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-executive-communication",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
     "id": "skill-humanizer",
     "name": "Humanize Text Skill",
-    "description": "Use whenever the user asks to \"humanize\", \"make this sound more human\", \"rewrite to avoid AI detection\", \"make this less AI-sounding\", \"add a human voice\", or \"write like a person\". Also use when the user pastes text and asks why it reads a...",
+    "description": "Revise stiff or repetitive draft text while preserving the writer’s meaning and tone.",
     "category": "Engineering Skills",
     "subcategory": "Engineering Playbooks",
     "tags": [
@@ -872,7 +872,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-humanizer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -886,7 +886,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-landing-page-conversion",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -900,7 +900,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-linkedin-profile-optimizer",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -914,7 +914,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/obra/superpowers",
+    "url": "/tool/skill-resume-builder",
     "createdAt": "2026-03-15T00:00:00.000Z"
   },
   {
@@ -1165,7 +1165,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "Free"
     ],
-    "url": "https://github.com/21st-dev/magic",
+    "url": "https://github.com/21st-dev/magic-mcp",
     "createdAt": "2026-02-10T00:00:00.000Z"
   },
   {
@@ -1999,7 +1999,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "AI"
     ],
-    "url": "https://phoenix.arize.com",
+    "url": "https://arize.com/phoenix/",
     "createdAt": "2026-01-20T00:00:00.000Z"
   },
   {
@@ -2037,7 +2037,7 @@ export const directoryAdditions: Tool[] = [
     "tags": [
       "OSS"
     ],
-    "url": "https://turborepo.com",
+    "url": "https://turborepo.dev/",
     "createdAt": "2026-01-20T00:00:00.000Z"
   },
   {
@@ -2197,7 +2197,7 @@ export const directoryAdditions: Tool[] = [
     "tags": [
       "OSS"
     ],
-    "url": "https://jqlang.github.io/jq/",
+    "url": "https://jqlang.org/",
     "createdAt": "2026-01-20T00:00:00.000Z"
   },
   {
@@ -2644,7 +2644,7 @@ export const directoryAdditions: Tool[] = [
     "tags": [
       "OSS"
     ],
-    "url": "https://tsx.is",
+    "url": "https://github.com/privatenumber/tsx",
     "createdAt": "2026-01-20T00:00:00.000Z"
   },
   {
@@ -3571,7 +3571,7 @@ export const directoryAdditions: Tool[] = [
       "OSS",
       "AI"
     ],
-    "url": "https://livekit.io",
+    "url": "https://livekit.com/",
     "createdAt": "2026-01-20T00:00:00.000Z"
   },
   {

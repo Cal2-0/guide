@@ -1,91 +1,191 @@
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Link, Route, Switch, useLocation } from "wouter";
+import { Search, Sun, Moon, Layers } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch, useLocation } from "wouter";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "next-themes";
-import { NavigationBar } from "./components/ui/NavigationBar";
-import { RevealBackground } from "./components/ui/RevealBackground";
-import React, { Suspense, useEffect } from 'react';
+import { Modal, Logo } from "@/components/Workbench";
+import { search } from "@/lib/catalog";
+const Directory = lazy(() =>
+  import("@/pages/Directory").then(m => ({ default: m.Directory }))
+);
+const Blueprints = lazy(() =>
+  import("@/pages/Blueprints").then(m => ({ default: m.Blueprints }))
+);
+const BuildIntent = lazy(() =>
+  import("@/pages/BuildIntent").then(m => ({ default: m.BuildIntent }))
+);
+const MyStack = lazy(() =>
+  import("@/pages/MyStack").then(m => ({ default: m.MyStack }))
+);
+const ToolDetail = lazy(() =>
+  import("@/pages/ToolDetail").then(m => ({ default: m.ToolDetail }))
+);
+import "./lyra.css";
 
-// ─── Lazy Page Imports ─────────────────────────────────────────
-const Landing = React.lazy(() => import("./pages/Landing"));
-const Directory = React.lazy(() => import("./pages/Directory").then(module => ({ default: module.Directory })));
-const Blueprints = React.lazy(() => import("./pages/Blueprints").then(module => ({ default: module.Blueprints })));
-const BuildIntent = React.lazy(() => import("./pages/BuildIntent").then(module => ({ default: module.BuildIntent })));
-const ToolDetail = React.lazy(() => import("./pages/ToolDetail").then(module => ({ default: module.ToolDetail })));
-const MyStack = React.lazy(() => import("./pages/MyStack").then(module => ({ default: module.MyStack })));
-
-// ─── Redirect helpers for backward-compatible V1 URLs ──────────
-function RedirectToDirectory() {
-  const [, navigate] = useLocation();
+function Redirect({ to }: { to: string }) {
+  const [, go] = useLocation();
   useEffect(() => {
-    navigate("/directory" + window.location.search, { replace: true });
-  }, [navigate]);
+    go(
+      to +
+        (to.includes("?")
+          ? window.location.search.replace(/^\?/, "&")
+          : window.location.search),
+      { replace: true }
+    );
+  }, [go, to]);
   return null;
 }
-
-function RedirectToBlueprints() {
-  const [, navigate] = useLocation();
+function Shell() {
+  const [path, go] = useLocation();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [resolvedTheme, setTheme] = useState<"light" | "dark">(() =>
+    document.documentElement.classList.contains("light") ? "light" : "dark"
+  );
   useEffect(() => {
-    navigate("/blueprints", { replace: true });
-  }, [navigate]);
-  return null;
-}
-
-function RedirectBuildIntent({ params }: { params: { intent: string } }) {
-  const [, navigate] = useLocation();
+    document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
+    document.documentElement.classList.toggle(
+      "light",
+      resolvedTheme === "light"
+    );
+    try {
+      localStorage.setItem("theme", resolvedTheme);
+    } catch {
+      /* Theme still works for this session. */
+    }
+  }, [resolvedTheme]);
   useEffect(() => {
-    navigate(`/blueprints/${params.intent}`, { replace: true });
-  }, [navigate, params.intent]);
-  return null;
-}
-
-// ─── Router ────────────────────────────────────────────────────
-function Router() {
+    const handle = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen(value => !value);
+      }
+    };
+    window.addEventListener("keydown", handle);
+    return () => window.removeEventListener("keydown", handle);
+  }, []);
+  function goSearch() {
+    setOpen(false);
+    go("/directory?q=" + encodeURIComponent(query));
+  }
   return (
-    <>
-      <NavigationBar />
-      <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-foreground/50">Loading...</div>}>
-        <Switch>
-          {/* V2 Routes */}
-          <Route path="/" component={Landing} />
-          <Route path="/directory" component={Directory} />
-          <Route path="/blueprints" component={Blueprints} />
-          <Route path="/blueprints/:intent" component={BuildIntent} />
-          <Route path="/tool/:id" component={ToolDetail} />
-          <Route path="/stack" component={MyStack} />
-
-          {/* V1 Backward-compatible aliases & redirects */}
-          <Route path="/skills" component={RedirectToDirectory} />
-          <Route path="/radars" component={RedirectToDirectory} />
-          <Route path="/library" component={Directory} />
-          <Route path="/discover" component={RedirectToDirectory} />
-          <Route path="/guide" component={RedirectToBlueprints} />
-          <Route path="/build/:intent" component={RedirectBuildIntent} />
-
-          <Route path="/404" component={NotFound} />
-          <Route component={NotFound} />
-        </Switch>
-      </Suspense>
-    </>
+    <div className="lyra">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header>
+        <div className="headerInner">
+          <Link className="brand" href="/">
+            <Layers />
+            Lyra
+          </Link>
+          <nav aria-label="Primary">
+            {[
+              ["/directory", "Discover"],
+              ["/blueprints", "Blueprints"],
+              ["/stack", "My Stack"],
+            ].map(([href, label]) => (
+              <Link
+                href={href}
+                key={href}
+                aria-current={
+                  path.startsWith(href) ||
+                  (href === "/directory" &&
+                    (path === "/" || path.startsWith("/tool/")))
+                    ? "page"
+                    : undefined
+                }
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="row">
+            <button
+              className="icon"
+              aria-label="Open catalog search"
+              onClick={() => setOpen(true)}
+            >
+              <Search />
+            </button>
+            <button
+              className="icon"
+              aria-label="Toggle theme"
+              onClick={() =>
+                setTheme(resolvedTheme === "dark" ? "light" : "dark")
+              }
+            >
+              {resolvedTheme === "dark" ? <Sun /> : <Moon />}
+            </button>
+          </div>
+        </div>
+      </header>
+      <main id="main">
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          <Switch>
+            <Route path="/directory" component={Directory} />
+            <Route path="/">{() => <Redirect to="/directory" />}</Route>
+            <Route path="/blueprints" component={Blueprints} />
+            <Route path="/blueprints/:intent">
+              {params => <BuildIntent key={params.intent} params={params} />}
+            </Route>
+            <Route path="/stack" component={MyStack} />
+            <Route path="/tool/:id" component={ToolDetail} />
+            <Route path="/build/:intent">
+              {params => <Redirect to={"/blueprints/" + params.intent} />}
+            </Route>
+            <Route path="/guide">{() => <Redirect to="/blueprints" />}</Route>
+            <Route path="/skills">
+              {() => <Redirect to="/directory?type=Skills" />}
+            </Route>
+            <Route path="/radars">
+              {() => <Redirect to="/directory?type=Repos" />}
+            </Route>
+            <Route path="/discover">{() => <Redirect to="/directory" />}</Route>
+            <Route path="/library">{() => <Redirect to="/directory" />}</Route>
+            <Route>
+              <h1>Page unavailable</h1>
+              <Link href="/directory">Browse Discover</Link>
+            </Route>
+          </Switch>
+        </Suspense>
+      </main>
+      {open && (
+        <Modal title="Search Lyra" close={() => setOpen(false)}>
+          <form
+            className="search"
+            onSubmit={e => {
+              e.preventDefault();
+              goSearch();
+            }}
+          >
+            <Search />
+            <input
+              autoFocus
+              aria-label="Search Lyra"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+            />
+            <button>See results</button>
+          </form>
+          {search(query)
+            .slice(0, 6)
+            .map(item => (
+              <Link
+                className="row slot"
+                key={item.id}
+                href={"/tool/" + item.id}
+                onClick={() => setOpen(false)}
+              >
+                <Logo item={item} />
+                {item.name}
+              </Link>
+            ))}
+        </Modal>
+      )}
+      <Toaster theme={resolvedTheme} />
+    </div>
   );
 }
-
-// ─── App ───────────────────────────────────────────────────────
-function App() {
-  return (
-    <ErrorBoundary>
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-        <TooltipProvider>
-          <Toaster />
-          <RevealBackground>
-            <Router />
-          </RevealBackground>
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
-  );
+export default function App() {
+  return <Shell />;
 }
-
-export default App;
