@@ -67,7 +67,6 @@ Visit `http://localhost:3000` in your browser.
 *   **Secret Detection**: Gitleaks scanner enforced via CI (`.gitleaks.toml`).
 *   **Vulnerability Scanning**: Automated Google OSV-Scanner for lockfile CVE detection.
 *   **Link Verification**: Strict outbound link security auditor (`pnpm check:links`).
-*   **Directory Markdown**: `LYRA_SUPER_DIRECTORY.md` is generated from the site data. After editing tools, run `pnpm gen:directory`.
 
 ---
 

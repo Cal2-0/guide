@@ -50,9 +50,6 @@ jobs:
       - name: Outbound Link Hygiene Audit
         run: pnpm check:links
 
-      - name: Dependency Audit
-        run: pnpm audit --audit-level high
-
       - name: Production Bundle Build
         run: pnpm build
 

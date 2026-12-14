@@ -2,5 +2,6 @@
 Contact: mailto:security@lyra.dev
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
-Policy: https://github.com/Cal2-0/guide/security/policy
-Canonical: https://thelyraapp.netlify.app/.well-known/security.txt
+Policy: https://github.com/lyra/security-policy
+Acknowledgments: https://github.com/lyra/security-policy/acknowledgments
+Canonical: https://lyra.dev/.well-known/security.txt

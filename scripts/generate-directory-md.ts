@@ -7,14 +7,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalog as tools } from "../client/src/lib/catalog";
-import type { Tool } from "../client/src/lib/toolsData";
+import { tools, type Tool } from "../client/src/lib/toolsData";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const fmt = (n: number) => n.toLocaleString("en-US");
-const line = (t: Tool) => `- **[${t.name}](${t.url.startsWith("/") ? "https://thelyraapp.netlify.app" + t.url : t.url})** ${t.tags.map((x) => `\`${x}\``).join(" ")} — ${t.description}`;
+const line = (t: Tool) => `- **[${t.name}](${t.url})** ${t.tags.map((x) => `\`${x}\``).join(" ")} — ${t.description}`;
 
 const categories = new Map<string, Tool[]>();
 for (const t of tools) categories.set(t.category, [...(categories.get(t.category) ?? []), t]);

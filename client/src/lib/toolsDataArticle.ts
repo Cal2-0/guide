@@ -371,12 +371,12 @@ export const categories: Category[] = [
           },
           {
             "id": "godly",
-            "name": "Godly (now Recent)",
-            "description": "Curated web design inspiration available through Recent.",
+            "name": "Godly",
+            "description": "Showcases websites with advanced animations and layouts.",
             "tags": [
               "Free"
             ],
-            "url": "https://recent.design/"
+            "url": "https://godly.website"
           },
           {
             "id": "dribbble",
@@ -598,12 +598,12 @@ export const categories: Category[] = [
           },
           {
             "id": "nextui",
-            "name": "HeroUI (formerly NextUI)",
-            "description": "React UI component library, formerly named NextUI.",
+            "name": "NextUI",
+            "description": "Modern defaults for product interfaces with Next.js.",
             "tags": [
               "OSS"
             ],
-            "url": "https://heroui.com/"
+            "url": "https://nextui.org"
           },
           {
             "id": "flowbite",
@@ -669,7 +669,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://primereact.dev/"
+            "url": "https://primereact.org"
           }
         ]
       },
@@ -1106,7 +1106,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://motion.dev/"
+            "url": "https://www.framer.com/motion"
           },
           {
             "id": "motion-one",
@@ -1410,7 +1410,7 @@ export const categories: Category[] = [
             "tags": [
               "Free tier"
             ],
-            "url": "https://www.figma.com/community/plugin/733902567457592893/autoflow"
+            "url": "https://www.figma.com/community/plugin/733902567826686738/autoflow"
           },
           {
             "id": "content-reel",
@@ -1428,7 +1428,7 @@ export const categories: Category[] = [
             "tags": [
               "Free tier"
             ],
-            "url": "https://docs.blush.design/"
+            "url": "https://blush.design/figma-plugin"
           }
         ]
       },
@@ -1502,13 +1502,13 @@ export const categories: Category[] = [
           },
           {
             "id": "windsurf",
-            "name": "Devin Desktop (formerly Windsurf)",
-            "description": "Agentic development environment formerly known as Windsurf.",
+            "name": "Windsurf",
+            "description": "Agentic IDE by Codeium with Cascade AI flows.",
             "tags": [
               "Free tier",
               "AI"
             ],
-            "url": "https://devin.ai/desktop"
+            "url": "https://codeium.com/windsurf"
           },
           {
             "id": "aider",
@@ -1542,13 +1542,13 @@ export const categories: Category[] = [
           },
           {
             "id": "codeium",
-            "name": "Windsurf Plugin (formerly Codeium)",
-            "description": "Legacy editor extension listing for Codeium autocomplete and chat.",
+            "name": "Codeium",
+            "description": "Free AI code completions for 70+ programming languages.",
             "tags": [
               "Free",
               "AI"
             ],
-            "url": "https://marketplace.windsurf.com/namespace/Codeium"
+            "url": "https://codeium.com"
           },
           {
             "id": "tabnine",
@@ -1558,7 +1558,7 @@ export const categories: Category[] = [
               "Free tier",
               "AI"
             ],
-            "url": "https://docs.tabnine.com/main"
+            "url": "https://www.tabnine.com"
           },
           {
             "id": "amazon-codewhisperer",
@@ -1582,13 +1582,13 @@ export const categories: Category[] = [
           },
           {
             "id": "replit-ghostwriter",
-            "name": "Replit Agent (formerly Ghostwriter)",
-            "description": "AI app building and coding tools within the Replit environment.",
+            "name": "Replit Ghostwriter",
+            "description": "AI coding assistant inside Replit's browser IDE.",
             "tags": [
               "Free tier",
               "AI"
             ],
-            "url": "https://replit.com/products/agent"
+            "url": "https://replit.com/ai"
           }
         ]
       },
@@ -1800,7 +1800,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://angular.dev/"
+            "url": "https://angular.io"
           },
           {
             "id": "nuxt-js",
@@ -1919,7 +1919,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://vite.dev/"
+            "url": "https://vitejs.dev"
           },
           {
             "id": "esbuild",
@@ -2609,7 +2609,7 @@ export const categories: Category[] = [
               "Paid",
               "AI"
             ],
-            "url": "https://developer.paypal.com/braintree/docs/"
+            "url": "https://www.braintreepayments.com"
           },
           {
             "id": "adyen",
@@ -2751,7 +2751,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://directus.com/"
+            "url": "https://directus.io"
           },
           {
             "id": "ghost",
@@ -3190,7 +3190,7 @@ export const categories: Category[] = [
             "tags": [
               "Free"
             ],
-            "url": "https://docs.github.com/en/github-models"
+            "url": "https://github.com/marketplace/models"
           }
         ]
       },
@@ -3233,7 +3233,7 @@ export const categories: Category[] = [
               "OSS",
               "AI"
             ],
-            "url": "https://pydantic.dev/docs/ai/overview/"
+            "url": "https://ai.pydantic.dev"
           },
           {
             "id": "openai-agents-sdk",
@@ -3303,7 +3303,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://github.com/FlowiseAI/Flowise"
+            "url": "https://flowiseai.com"
           },
           {
             "id": "langflow",
@@ -3424,7 +3424,7 @@ export const categories: Category[] = [
             "tags": [
               "Free"
             ],
-            "url": "https://www.nomic.ai/gpt4all"
+            "url": "https://gpt4all.io"
           },
           {
             "id": "jan",
@@ -3636,7 +3636,7 @@ export const categories: Category[] = [
               "Free tier",
               "AI"
             ],
-            "url": "https://runway.com/"
+            "url": "https://runwayml.com"
           }
         ]
       },
@@ -3650,7 +3650,7 @@ export const categories: Category[] = [
             "tags": [
               "Free tier"
             ],
-            "url": "https://runway.com/"
+            "url": "https://runwayml.com"
           },
           {
             "id": "pika-labs",
@@ -3733,7 +3733,7 @@ export const categories: Category[] = [
               "Free tier",
               "AI"
             ],
-            "url": "https://suno.com/"
+            "url": "https://www.suno.ai"
           },
           {
             "id": "udio",
@@ -3848,7 +3848,7 @@ export const categories: Category[] = [
               "Free tier",
               "AI"
             ],
-            "url": "https://railway.com/"
+            "url": "https://railway.app"
           },
           {
             "id": "render",
@@ -4107,12 +4107,12 @@ export const categories: Category[] = [
           },
           {
             "id": "highlight-io",
-            "name": "Highlight.io (legacy)",
-            "description": "Open-source source repository for Highlight.io, whose hosted product migrated to LaunchDarkly Observability.",
+            "name": "Highlight.io",
+            "description": "Open-source full-stack monitoring with session replay.",
             "tags": [
               "OSS"
             ],
-            "url": "https://github.com/highlight/highlight"
+            "url": "https://www.highlight.io"
           },
           {
             "id": "posthog",
@@ -4299,7 +4299,7 @@ export const categories: Category[] = [
             "tags": [
               "Free tier"
             ],
-            "url": "https://getlaunchlist.com/"
+            "url": "https://launchlist.net"
           }
         ]
       },
@@ -4417,7 +4417,7 @@ export const categories: Category[] = [
             "tags": [
               "Paid"
             ],
-            "url": "https://surfer.ai/"
+            "url": "https://surferseo.com"
           },
           {
             "id": "google-search-console",
@@ -4468,7 +4468,7 @@ export const categories: Category[] = [
             "tags": [
               "Free tier"
             ],
-            "url": "https://kit.com/"
+            "url": "https://convertkit.com"
           },
           {
             "id": "beehiiv",
@@ -4820,7 +4820,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://github.com/redwoodjs/graphql"
+            "url": "https://redwoodjs.com"
           }
         ]
       },
@@ -5102,13 +5102,13 @@ export const categories: Category[] = [
           },
           {
             "id": "windsurf",
-            "name": "Devin Desktop (formerly Windsurf)",
-            "description": "Agentic development environment formerly known as Windsurf.",
+            "name": "Windsurf",
+            "description": "Agentic AI IDE by Codeium.",
             "tags": [
               "Free tier",
               "AI"
             ],
-            "url": "https://devin.ai/desktop"
+            "url": "https://codeium.com/windsurf"
           },
           {
             "id": "zed",
@@ -5586,7 +5586,7 @@ export const categories: Category[] = [
             "tags": [
               "OSS"
             ],
-            "url": "https://github.com/aquasecurity/trivy"
+            "url": "https://aquasecurity.github.io/trivy"
           }
         ]
       },
@@ -5682,12 +5682,12 @@ export const categories: Category[] = [
         "tools": [
           {
             "id": "frontend-masters",
-            "name": "Master.dev (formerly Frontend Masters)",
+            "name": "Frontend Masters",
             "description": "Expert-level frontend and JavaScript video courses.",
             "tags": [
               "Paid"
             ],
-            "url": "https://master.dev/"
+            "url": "https://frontendmasters.com"
           },
           {
             "id": "udemy",
@@ -6223,13 +6223,13 @@ export const categories: Category[] = [
           },
           {
             "id": "lablab-ai",
-            "name": "Starfield Labs (formerly Lablab.ai)",
+            "name": "Lablab.ai",
             "description": "AI hackathons with prizes and mentorship.",
             "tags": [
               "Free",
               "AI"
             ],
-            "url": "https://starfieldlabs.ai/"
+            "url": "https://lablab.ai"
           },
           {
             "id": "buildspace",
@@ -6343,7 +6343,7 @@ export const categories: Category[] = [
             "tags": [
               "Free"
             ],
-            "url": "https://developer.themoviedb.org/docs/getting-started"
+            "url": "https://www.themoviedb.org/documentation/api"
           },
           {
             "id": "rapidapi-hub",
@@ -6577,12 +6577,12 @@ export const categories: Category[] = [
           },
           {
             "id": "windsurf-rules",
-            "name": "Devin Desktop Customizations",
-            "description": "Official documentation for configuring the workspace formerly known as Windsurf.",
+            "name": "Windsurf Rules",
+            "description": "Rules and configurations for Windsurf IDE.",
             "tags": [
               "Free"
             ],
-            "url": "https://docs.devin.ai/desktop/devin-local/customizations"
+            "url": "https://github.com/nicholasgasior/windsurf-rules"
           },
           {
             "id": "claude-md-templates",
@@ -6929,7 +6929,7 @@ export const categories: Category[] = [
             "id": "neon",
             "name": "Neon",
             "description": "Serverless Postgres built for the cloud.",
-            "url": "https://neon.com/",
+            "url": "https://neon.tech",
             "tags": [
               "Database"
             ]
