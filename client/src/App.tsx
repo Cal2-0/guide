@@ -20,7 +20,10 @@ const MyStack = React.lazy(() => import("./pages/MyStack").then(module => ({ def
 function RedirectToDirectory() {
   const [, navigate] = useLocation();
   useEffect(() => {
-    navigate("/directory" + window.location.search, { replace: true });
+    const filters=new URLSearchParams(window.location.search);
+    if(location.pathname==="/skills") filters.set("type","Skills");
+    if(location.pathname==="/radars") filters.set("type","Repos");
+    navigate("/directory?" + filters, { replace: true });
   }, [navigate]);
   return null;
 }
@@ -43,6 +46,8 @@ function RedirectBuildIntent({ params }: { params: { intent: string } }) {
 
 // ─── Router ────────────────────────────────────────────────────
 function Router() {
+  const [route]=useLocation();
+  useEffect(()=>{window.scrollTo(0,0)},[route]);
   return (
     <>
       <NavigationBar />
@@ -76,7 +81,7 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem scriptProps={{type:"application/json"}}>
         <TooltipProvider>
           <Toaster />
           <RevealBackground>

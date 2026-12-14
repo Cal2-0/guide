@@ -1,17 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Command, X, Sparkles } from "lucide-react";
-import Fuse from "fuse.js";
-import { tools, Tool } from "@/lib/toolsData";
+import { catalog as tools, search } from "@/lib/catalog";
+
 import { ToolCard } from "./ToolCard";
 import { cn } from "@/lib/utils";
 import { useLocation } from "wouter";
-
-// Create Fuse instance once
-const fuse = new Fuse(tools, {
-  keys: ["name", "description", "category", "tags"],
-  threshold: 0.3,
-});
 
 const QUICK_FILTERS = ["Free", "OSS", "Paid", "AI"] as const;
 
@@ -72,24 +66,7 @@ export function SearchDock({ isPinned = false, hideTrigger = false }: SearchDock
   }, [isOpen, isPinned]);
 
   // Compute results
-  const results = (() => {
-    let items: Tool[];
-    if (query) {
-      items = fuse.search(query).map((res) => res.item);
-    } else if (activeFilter) {
-      // Show filter results even without search text
-      items = tools.filter(t => t.tags.includes(activeFilter));
-    } else {
-      items = [];
-    }
-
-    // Apply tag filter on top of search results
-    if (activeFilter && query) {
-      items = items.filter(t => t.tags.includes(activeFilter));
-    }
-
-    return items;
-  })();
+  const results = query||activeFilter ? search(query).filter(t=>!activeFilter||t.flags.includes(activeFilter)) : [];
 
   // Reset selected index when results change
   useEffect(() => {
@@ -106,6 +83,9 @@ export function SearchDock({ isPinned = false, hideTrigger = false }: SearchDock
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setSelectedIndex(prev => (prev > 0 ? prev - 1 : maxIndex));
+    } else if (e.key === "Enter" && selectedIndex < 0 && query.trim()) {
+      navigate("/directory?q="+encodeURIComponent(query)+(activeFilter?"&tags="+activeFilter:""));
+      setIsOpen(false);
     } else if (e.key === "Enter" && selectedIndex >= 0 && selectedIndex <= maxIndex) {
       e.preventDefault();
       const tool = results[selectedIndex];
@@ -114,7 +94,7 @@ export function SearchDock({ isPinned = false, hideTrigger = false }: SearchDock
         setIsOpen(false);
       }
     }
-  }, [results, selectedIndex, navigate]);
+  }, [results, selectedIndex, navigate, query, activeFilter]);
 
   // Scroll selected item into view
   useEffect(() => {
@@ -163,7 +143,7 @@ export function SearchDock({ isPinned = false, hideTrigger = false }: SearchDock
           <motion.button
             layoutId="search-dock"
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 left-6 z-40 h-12 px-5 bg-glass-bg backdrop-blur-xl border border-glass-border rounded-pill flex items-center gap-3 text-text-secondary hover:text-text-primary hover:bg-glass-strong hover:border-white/20 transition-colors shadow-2xl group"
+            className="hidden md:flex fixed bottom-6 left-6 z-40 h-12 px-5 bg-glass-bg backdrop-blur-xl border border-glass-border rounded-pill items-center gap-3 text-text-secondary hover:text-text-primary hover:bg-glass-strong hover:border-white/20 transition-colors shadow-2xl group"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -274,7 +254,7 @@ export function SearchDock({ isPinned = false, hideTrigger = false }: SearchDock
                       <div className="text-foreground/50 text-[11px] font-medium mb-3 px-1 flex items-center gap-2">
                         {isVibeMode && <Sparkles className="w-3.5 h-3.5 text-purple-400" />}
                         {isVibeMode 
-                          ? "AI Recommendations" 
+                          ? "Suggested tools"
                           : `${results.length} result${results.length !== 1 ? "s" : ""}${results.length > 8 ? " (showing top 8)" : ""}`}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

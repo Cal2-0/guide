@@ -1,3 +1,6 @@
+import {supportsHaptics,setHaptics,hapticsEnabled} from "@/lib/feedback";
+import {toast} from "sonner";
+import {useWorkspace} from "@/lib/workspace";
 import { useState, useEffect } from "react";
 import { Menu, X, Moon, Sun, Search } from "lucide-react";
 import { Link, useLocation } from "wouter";
@@ -6,12 +9,13 @@ import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 
 export function NavigationBar() {
+  const [vibrate,setVibrate]=useState(hapticsEnabled);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [stackCount, setStackCount] = useState(0);
+  const {saved,likes}=useWorkspace(); const stackCount=new Set([...saved,...likes]).size;
 
   useEffect(() => {
     setMounted(true);
@@ -22,29 +26,8 @@ export function NavigationBar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Track My Stack count from localStorage
-  useEffect(() => {
-    const updateCount = () => {
-      try {
-        const savedIds = JSON.parse(localStorage.getItem("my_stack_saves") || "[]");
-        const likedIds = JSON.parse(localStorage.getItem("my_stack_likes") || "[]");
-        const combined = new Set([...savedIds, ...likedIds]);
-        setStackCount(combined.size);
-      } catch {
-        setStackCount(0);
-      }
-    };
-    updateCount();
-    window.addEventListener("stack-change", updateCount);
-    window.addEventListener("storage", updateCount);
-    return () => {
-      window.removeEventListener("stack-change", updateCount);
-      window.removeEventListener("storage", updateCount);
-    };
-  }, []);
-
   const navLinks = [
-    { href: "/directory", label: "Directory" },
+    { href: "/directory", label: "Discover" },
     { href: "/blueprints", label: "Blueprints" },
     { href: "/stack", label: "My Stack" },
   ];
@@ -151,6 +134,10 @@ export function NavigationBar() {
         </div>
       </motion.nav>
 
+      {!mobileMenuOpen && location!=="/" && <nav aria-label="Quick navigation" className="lyra-dock md:hidden">
+        <span aria-hidden="true" className="lyra-glide" style={{transform:"translateX("+100*navLinks.findIndex(l=>isActive(l.href))+"%)"}}/>
+        {navLinks.map(link=><Link key={link.href} href={link.href} aria-current={isActive(link.href)?"page":undefined}>{link.label}</Link>)}
+      </nav>}
       {/* Mobile menu overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
@@ -187,6 +174,9 @@ export function NavigationBar() {
             >
               Search tools...
             </button>
+            {supportsHaptics() && <button className="lyra-pill" aria-pressed={vibrate} onClick={()=>{
+              if(setHaptics(!vibrate))setVibrate(!vibrate);else toast.error("Unable to save this preference")
+            }}>Haptics · {vibrate?"On":"Off"}</button>}
           </motion.div>
         )}
       </AnimatePresence>

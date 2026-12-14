@@ -1,8 +1,11 @@
+import {useWorkspace,update} from "@/lib/workspace";
+import {Projects} from "@/components/Projects";
 import { useState, useEffect, useMemo } from "react";
-import { Link } from "wouter";
+import { Link,useSearch } from "wouter";
 import { SearchDock } from "@/components/ui/SearchDock";
 import { ToolCard } from "@/components/ui/ToolCard";
-import { tools, Tool } from "@/lib/toolsData";
+import { catalog as tools } from "@/lib/catalog";
+import type {Tool} from "@/lib/toolsData";
 import { 
   Heart, 
   LayoutGrid, 
@@ -260,31 +263,12 @@ const ARCHITECTURE_TIERS: ArchitectureTier[] = [
 
 export function MyStack() {
   usePageTitle("My Stack — Architecture Manifest & Topology");
-  const [savedTools, setSavedTools] = useState<typeof tools>([]);
+  const {saved,likes,projects}=useWorkspace();
+  const currentId=new URLSearchParams(useSearch()).get("project");
+  const activeProject=projects.find(p=>p.id===currentId);
+  const savedTools=useMemo(()=>tools.filter(t=>saved.includes(t.id)||likes.includes(t.id)),[saved,likes]);
   const [copied, setCopied] = useState(false);
   const [viewMode, setViewMode] = useState<"cards" | "topology">("cards");
-
-  const loadTools = () => {
-    try {
-      const savedIds = JSON.parse(localStorage.getItem("my_stack_saves") || "[]");
-      const likedIds = JSON.parse(localStorage.getItem("my_stack_likes") || "[]");
-      const combinedIds = Array.from(new Set([...savedIds, ...likedIds]));
-      const matchedTools = tools.filter(t => combinedIds.includes(t.id));
-      setSavedTools(matchedTools);
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
-  useEffect(() => {
-    loadTools();
-    window.addEventListener("stack-change", loadTools);
-    window.addEventListener("storage", loadTools);
-    return () => {
-      window.removeEventListener("stack-change", loadTools);
-      window.removeEventListener("storage", loadTools);
-    };
-  }, []);
 
   // Compute coverage by tier
   const tierAnalysis = useMemo(() => {
@@ -304,22 +288,7 @@ export function MyStack() {
   // Remove individual tool from stack
   const handleRemoveTool = (toolId: string, toolName: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    try {
-      const savedIds: string[] = JSON.parse(localStorage.getItem("my_stack_saves") || "[]");
-      const likedIds: string[] = JSON.parse(localStorage.getItem("my_stack_likes") || "[]");
-      
-      const newSaves = savedIds.filter(id => id !== toolId);
-      const newLikes = likedIds.filter(id => id !== toolId);
-      
-      localStorage.setItem("my_stack_saves", JSON.stringify(newSaves));
-      localStorage.setItem("my_stack_likes", JSON.stringify(newLikes));
-      
-      loadTools();
-      window.dispatchEvent(new Event("stack-change"));
-      toast.info(`Removed ${toolName} from stack`);
-    } catch (e) {
-      console.error(e);
-    }
+    update(d=>{d.saved=d.saved.filter(i=>i!==toolId);d.likes=d.likes.filter(i=>i!==toolId)});
   };
 
   // Export as Markdown
@@ -391,16 +360,13 @@ export function MyStack() {
 
   const handleClearStack = () => {
     if (window.confirm("Are you sure you want to clear your saved tools?")) {
-      localStorage.removeItem("my_stack_saves");
-      localStorage.removeItem("my_stack_likes");
-      setSavedTools([]);
-      window.dispatchEvent(new Event("stack-change"));
+      if(!update(d=>{d.saved=[];d.likes=[]})) return;
       toast.info("Cleared stack");
     }
   };
 
   return (
-    <div className="min-h-screen bg-transparent pt-28 pb-32">
+    <div className="min-h-screen bg-transparent pt-20 sm:pt-28 pb-32">
       <div className="container max-w-6xl relative z-10 px-4 sm:px-6">
         
         {/* Top Header Card */}
@@ -421,13 +387,13 @@ export function MyStack() {
                   My Stack
                 </h1>
                 <p className="text-white/60 text-xs sm:text-sm font-medium">
-                  Curated system toolkit of <span className="text-white font-semibold">{savedTools.length}</span> {savedTools.length === 1 ? "tool" : "tools"}.
+                  Library · <span className="text-white font-semibold">{savedTools.length}</span> {savedTools.length === 1 ? "tool" : "tools"}.
                 </p>
               </div>
             </div>
 
             {/* View Switcher & Actions */}
-            {savedTools.length > 0 && (
+            {!activeProject && savedTools.length > 0 && (
               <div className="flex flex-wrap items-center gap-2.5">
                 {/* View Switcher Toggle */}
                 <div className="inline-flex p-1 rounded-full bg-white/5 border border-white/10 mr-1 shadow-inner">
@@ -484,6 +450,7 @@ export function MyStack() {
           </div>
         </div>
 
+        <Projects>
         {savedTools.length > 0 ? (
           <div>
             {/* ══════════════════════════════════════════════════════
@@ -860,7 +827,7 @@ export function MyStack() {
             </div>
             <h2 className="text-white text-2xl font-semibold mb-2">Your stack is empty</h2>
             <p className="text-text-secondary text-sm max-w-md mx-auto mb-8 leading-relaxed">
-              Adopt a verified Blueprint recipe or browse the Universal Directory to start assembling your production stack.
+              Start a project from a blueprint or save a tool from Discover.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link 
@@ -880,6 +847,7 @@ export function MyStack() {
           </div>
         )}
 
+        </Projects>
       </div>
       <SearchDock />
     </div>

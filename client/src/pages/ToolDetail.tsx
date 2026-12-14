@@ -1,30 +1,22 @@
+import {related} from "@/lib/plans";
+import {save,useWorkspace,patch} from "@/lib/workspace";
 import { useRoute, Link } from "wouter";
 import { ArrowLeft, ArrowUpRight, Heart, ShieldCheck, Sparkles, Layers, Check } from "lucide-react";
 import { SearchDock } from "@/components/ui/SearchDock";
 import { ToolCard } from "@/components/ui/ToolCard";
 import { GlassPill } from "@/components/ui/GlassPill";
-import { tools } from "@/lib/toolsData";
-import { useState, useEffect, useMemo } from "react";
+import { catalog as tools } from "@/lib/catalog";
+import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { toast } from "sonner";
+
 
 export function ToolDetail() {
   const [, params] = useRoute("/tool/:id");
   const toolId = params?.id;
   const tool = tools.find(t => t.id === toolId);
-  const [isSaved, setIsSaved] = useState(false);
+  const {saved,projects}=useWorkspace(); const isSaved=!!tool&&saved.includes(tool.id);
   usePageTitle(tool?.name ? `${tool.name} — Lyra` : "Tool Detail");
-
-  useEffect(() => {
-    if (!tool) return;
-    try {
-      const savedIds = JSON.parse(localStorage.getItem("my_stack_saves") || "[]");
-      setIsSaved(savedIds.includes(tool.id));
-    } catch (e) {
-      console.error(e);
-    }
-  }, [tool]);
 
   // Complementary pairings based on category
   const pairedTools = useMemo(() => {
@@ -64,27 +56,7 @@ export function ToolDetail() {
       .slice(0, 3);
   }, [tool]);
 
-  const toggleSave = () => {
-    if (!tool) return;
-    try {
-      const savedIds: string[] = JSON.parse(localStorage.getItem("my_stack_saves") || "[]");
-      if (isSaved) {
-        const newIds = savedIds.filter(id => id !== tool.id);
-        localStorage.setItem("my_stack_saves", JSON.stringify(newIds));
-        setIsSaved(false);
-        toast.info(`Removed ${tool.name} from My Stack`);
-      } else {
-        savedIds.push(tool.id);
-        localStorage.setItem("my_stack_saves", JSON.stringify(savedIds));
-        setIsSaved(true);
-        toast.success(`Saved ${tool.name} to My Stack`);
-      }
-      window.dispatchEvent(new Event("stack-change"));
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
+  const toggleSave=()=>tool&&save(tool.id,!isSaved);
   if (!tool) {
     return (
       <div className="min-h-screen bg-transparent flex flex-col items-center justify-center text-text-secondary gap-4">
@@ -127,7 +99,7 @@ export function ToolDetail() {
               )}
               
               <div>
-                <h1 className="text-white text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                <h1 className="text-white break-words text-3xl sm:text-5xl font-bold tracking-tight mb-3">
                   {tool.name}
                 </h1>
                 <div className="flex flex-wrap items-center gap-2.5 mb-2">
@@ -141,7 +113,7 @@ export function ToolDetail() {
                   )}
                   <span className="flex items-center gap-1.5 text-foreground/50 text-xs font-medium">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    Verified Tool
+                    {tool.type}
                   </span>
                 </div>
               </div>
@@ -149,15 +121,15 @@ export function ToolDetail() {
 
             {/* Action buttons */}
             <div className="flex flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
-              <a
+              {!tool.url.startsWith("/") && <a
                 href={tool.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-semibold px-7 py-3 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-[0_0_20px_rgba(232,112,42,0.35)]"
               >
-                <span>Visit Official Site</span>
+                <span>{tool.skillSource?"View source":"Visit site"}</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </a>
+              </a>}
               <button
                 onClick={toggleSave}
                 className={cn(
@@ -197,6 +169,9 @@ export function ToolDetail() {
           )}
         </div>
 
+        {tool.skillSource&&<p className="lyra-panel mb-6">{tool.skillSource.publicUrl?"Public skill source":"Lyra playbook · Local source"}{tool.skillSource.relatedUrl&&<a href={tool.skillSource.relatedUrl} className="underline ml-3">Related reading</a>}</p>}
+        {projects.length>0&&<section className="mb-6 flex items-center flex-wrap gap-2"><h2>Add to project</h2>{projects.map(p=><button key={p.id} className="lyra-pill" disabled={p.items.includes(tool.id)} onClick={()=>patch(p.id,{items:[...p.items,tool.id]})}>{p.name} {p.items.includes(tool.id)?"✓":"+"}</button>)}</section>}
+        {related(tool.id).length>0&&<section className="mb-8"><h2 className="text-xl mb-3">Build with {tool.name}</h2><div className="flex flex-wrap gap-2">{related(tool.id).map(plan=><Link key={plan.id} className="lyra-pill" href={"/blueprints/"+plan.id}>{plan.title} →</Link>)}</div></section>}
         {/* Section: Best Paired With */}
         {pairedTools.length > 0 && (
           <div className="mb-16">

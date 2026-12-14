@@ -7,6 +7,7 @@ export interface Tool {
   tags: string[];
   url: string;
   icon?: string;
+  skillSource?: { path: string; publicUrl?: string; relatedUrl?: string };
   isCloneOf?: string;
   likes?: number;
   createdAt?: string;
@@ -29,6 +30,12 @@ export interface Clone {
 }
 
 import { categories } from "./toolsDataArticle";
+import rawSkillSources from "./skillSources.json";
+const skillSources: Record<
+  string,
+  NonNullable<Tool["skillSource"]>
+> = rawSkillSources;
+
 import { directoryAdditions } from "./directoryAdditions";
 
 export const tools: Tool[] = (() => {
@@ -39,23 +46,23 @@ export const tools: Tool[] = (() => {
     "Open Source & Alternatives",
     "Newly Added Tools",
     "Project Inspiration & GitHub",
-    "Curated Stacks"
+    "Curated Stacks",
   ];
 
-  categories.forEach((cat) => {
-    cat.subcategories.forEach((sub) => {
-      sub.tools.forEach((tool) => {
+  categories.forEach(cat => {
+    cat.subcategories.forEach(sub => {
+      sub.tools.forEach(tool => {
         const newTool: Tool = {
           ...tool,
           category: cat.name,
-          subcategory: sub.name
+          subcategory: sub.name,
         };
 
         if (toolMap.has(tool.id)) {
           const existingCat = toolMap.get(tool.id)!.category;
           const isCurrentGeneric = genericCategories.includes(cat.name);
           const isExistingGeneric = genericCategories.includes(existingCat);
-          
+
           if (isExistingGeneric && !isCurrentGeneric) {
             toolMap.set(tool.id, newTool);
           }
@@ -67,9 +74,23 @@ export const tools: Tool[] = (() => {
   });
 
   // Merge additions (engineering skills, GitHub radars, ranked tools)
-  directoryAdditions.forEach((addition) => {
+  directoryAdditions.forEach(addition => {
     if (!toolMap.has(addition.id)) {
-      toolMap.set(addition.id, addition);
+      const skillSource = skillSources[addition.id];
+      toolMap.set(
+        addition.id,
+        skillSource
+          ? {
+              ...addition,
+              skillSource,
+              url: skillSource.publicUrl || "/tool/" + addition.id,
+              tags: addition.tags.filter(
+                tag =>
+                  skillSource.publicUrl || (tag !== "OSS" && tag !== "Free")
+              ),
+            }
+          : addition
+      );
     }
   });
 
@@ -80,50 +101,95 @@ export const stacks: Stack[] = [
   {
     id: "stack-saas",
     name: "Beginner SaaS Stack",
-    description: "The fastest path from idea to production SaaS — auth, DB, payments and email handled.",
-    tools: ["next-js", "supabase", "clerk", "stripe", "resend", "railway", "posthog"],
+    description:
+      "The fastest path from idea to production SaaS — auth, DB, payments and email handled.",
+    tools: [
+      "next-js",
+      "supabase",
+      "clerk",
+      "stripe",
+      "resend",
+      "railway",
+      "posthog",
+    ],
     icon: "🚀",
   },
   {
     id: "stack-ai-saas",
     name: "AI SaaS Stack",
-    description: "Build LLM-powered products with agent workflows, vector search and streaming.",
-    tools: ["nextjs", "openrouter", "qdrant", "langgraph", "stripe", "vercel", "sentry"],
+    description:
+      "Build LLM-powered products with agent workflows, vector search and streaming.",
+    tools: [
+      "nextjs",
+      "openrouter",
+      "qdrant",
+      "langgraph",
+      "stripe",
+      "vercel",
+      "sentry",
+    ],
     icon: "🤖",
   },
   {
     id: "stack-landing",
     name: "Landing Page Stack",
-    description: "Ship a stunning, animated landing page in hours — no design agency needed.",
-    tools: ["framer", "motionsites", "21st-dev", "magic-ui", "resend", "launchlist"],
+    description:
+      "Ship a stunning, animated landing page in hours — no design agency needed.",
+    tools: [
+      "framer",
+      "motionsites",
+      "21st-dev",
+      "magic-ui",
+      "resend",
+      "launchlist",
+    ],
     icon: "🎨",
   },
   {
     id: "stack-ai-agent",
     name: "AI Agent Stack",
-    description: "Full autonomous agent system with memory, tools, RAG and orchestration.",
+    description:
+      "Full autonomous agent system with memory, tools, RAG and orchestration.",
     tools: ["openai", "langgraph", "qdrant", "redis", "dify", "fastapi"],
     icon: "🧠",
   },
   {
     id: "stack-mobile",
     name: "Mobile App Stack",
-    description: "Cross-platform mobile app with authentication, backend and payments.",
+    description:
+      "Cross-platform mobile app with authentication, backend and payments.",
     tools: ["react-native", "expo", "supabase", "clerk", "stripe"],
     icon: "📱",
   },
   {
     id: "stack-blockchain",
     name: "Blockchain Forensics Stack",
-    description: "On-chain intelligence platform with transaction tracing and wallet analysis.",
-    tools: ["nextjs", "postgresql", "redis", "alchemy", "etherscan", "defi-llama", "neo4j"],
+    description:
+      "On-chain intelligence platform with transaction tracing and wallet analysis.",
+    tools: [
+      "nextjs",
+      "postgresql",
+      "redis",
+      "alchemy",
+      "etherscan",
+      "defi-llama",
+      "neo4j",
+    ],
     icon: "⛓️",
   },
   {
     id: "stack-osint",
     name: "OSINT Platform Stack",
-    description: "Open-source intelligence gathering system with automated reconnaissance.",
-    tools: ["fastapi", "postgresql", "sherlock", "spiderfoot", "neo4j", "maltego"],
+    description:
+      "Open-source intelligence gathering system with automated reconnaissance.",
+    tools: [
+      "fastapi",
+      "postgresql",
+      "sherlock",
+      "spiderfoot",
+      "neo4j",
+      "maltego",
+    ],
     icon: "🔍",
   },
 ];

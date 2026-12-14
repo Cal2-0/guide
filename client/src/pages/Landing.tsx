@@ -1,7 +1,9 @@
+import {Link} from "wouter";
+import {useWorkspace} from "@/lib/workspace";
 import { Search, Sparkles } from "lucide-react";
 import { CategoryCarousel } from "@/components/ui/CategoryCarousel";
 import { SearchDock } from "@/components/ui/SearchDock";
-import { tools } from "@/lib/toolsData";
+import { catalog as tools } from "@/lib/catalog";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 // ─────────────────────────────────────────────
@@ -9,6 +11,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 // ─────────────────────────────────────────────
 export default function Landing() {
   usePageTitle();
+  const latest=useWorkspace().projects[0];
 
   return (
     <div className="relative min-h-screen tracking-[-0.02em] text-white overflow-x-hidden">
@@ -39,7 +42,7 @@ export default function Landing() {
           </h1>
 
           <p className="text-foreground/70 text-base sm:text-xl font-normal max-w-xl mx-auto tracking-normal leading-relaxed mb-10">
-            A fast, honest catalog of <span className="text-white font-medium">{tools.length}+ developer tools</span>, architectural recipes, and launch checklists. Zero fluff.
+            A fast, honest catalog of <span className="text-white font-medium">{tools.length} tools and resources</span>, architectural recipes, and launch checklists. Zero fluff.
           </p>
 
           {/* Search Bar Accelerator */}
@@ -50,17 +53,18 @@ export default function Landing() {
               </div>
               <input
                 type="text"
-                readOnly
+                readOnly aria-label="Search Lyra" onKeyDown={e=>{if(e.key==="Enter")window.dispatchEvent(new Event("open-search"))}}
                 onClick={() => window.dispatchEvent(new Event("open-search"))}
-                placeholder="Search frameworks, databases, LLM SDKs, auth..."
-                className="w-full h-14 sm:h-16 pl-14 sm:pl-16 pr-20 sm:pr-24 bg-white/5 backdrop-blur-md border border-white/10 rounded-full text-white text-sm sm:text-lg placeholder:text-white/40 focus:outline-none focus:border-[#e8702a]/60 focus:bg-white/10 transition-all duration-300 shadow-2xl cursor-pointer hover:bg-white/[0.08]"
+                placeholder="Search tools, skills, repos and APIs…"
+                className="w-full h-14 sm:h-16 pl-14 sm:pl-16 pr-4 sm:pr-24 bg-white/5 backdrop-blur-md border border-white/10 rounded-full text-white text-sm sm:text-lg placeholder:text-white/40 focus:outline-none focus:border-[#e8702a]/60 focus:bg-white/10 transition-all duration-300 shadow-2xl cursor-pointer hover:bg-white/[0.08]"
               />
               <div className="absolute inset-y-0 right-0 pr-4 sm:pr-5 flex items-center pointer-events-none">
-                <kbd className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white/10 text-[10px] sm:text-xs font-mono text-white/60 border border-white/10">
+                <kbd className="hidden sm:inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white/10 text-[10px] sm:text-xs font-mono text-white/60 border border-white/10">
                   <span>{typeof navigator !== 'undefined' && navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</span>K
                 </kbd>
               </div>
             </div>
+            {latest&&<Link className="inline-block mt-4 max-w-full truncate text-sm text-foreground/75 hover:text-[#e8702a]" href={"/stack?project="+encodeURIComponent(latest.id)}>Continue · {latest.name} →</Link>}
           </div>
 
           {/* Category Carousel Wheel */}
